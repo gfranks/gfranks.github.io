@@ -3,8 +3,10 @@
 
 Run: python3 -I build.py          (pages only)
      python3 -I build.py --og     (pages, then re-render the share images with headless Chrome)
+     python3 -I build.py --releases     (fetch the Mac utilities' release notes with gh, then build the pages)
 """
 import base64
+import datetime
 import hashlib
 import html
 import json
@@ -21,6 +23,7 @@ CONTACT = SITE["contact"]
 GITHUB = SITE["github"]
 LINKEDIN = SITE["linkedin"]
 APPS = SITE["apps"]
+MAC = json.loads((CONTENT / "mac.json").read_text())
 SITE_URL = "https://gfranks.github.io"
 YEAR = 2026
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -61,6 +64,7 @@ NEXT = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M
 MAIL = '<svg class="ic logo" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 GITHUB_LOGO = '<svg class="ic logo" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>'
 LINKEDIN_LOGO = '<svg class="ic logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01z"/></svg>'
+DOWNLOAD = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 BACK = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 e = html.escape
@@ -185,9 +189,10 @@ def home():
           {chips(items)}
         </div>""" for i, (title, items) in enumerate(SKILLS))
 
+    utilities = "".join(mac_tile(tool, i) for i, tool in enumerate(MAC))
     on_store = sum(1 for app in APPS if app["appStore"])
     now = "".join(f'<li><span>{e(role)}</span> <a href="{e(url)}">{e(org)}</a></li>' for role, org, url in NOW)
-    return head("Garrett Franks", f"{ROLE}. {INTRO}", "/assets/favicon.svg", ["base.css", "themes.css", "home.css"], "/",
+    return head("Garrett Franks", f"{ROLE}. {INTRO}", "/assets/favicon.svg", ["base.css", "themes.css", "home.css", "mac.css"], "/",
                 "home", scripts=["home.js"]) + f"""<body class="home">
 
   <div class="tint" aria-hidden="true"></div>
@@ -211,6 +216,12 @@ def home():
     <section class="work" aria-labelledby="work-title">
       <h2 class="section-title" id="work-title">Selected work</h2>
       <div class="bento app-tiles">{tiles}
+      </div>
+    </section>
+
+    <section class="work mac-work" aria-labelledby="mac-title">
+      <h2 class="section-title" id="mac-title">Mac utilities</h2>
+      <div class="bento app-tiles">{utilities}
       </div>
     </section>
 
@@ -337,6 +348,162 @@ def app_page(app):
 """ + footer()
 
 
+def panel(tool, file):
+    screen = next(s for s in tool["screens"] if s["file"] == file)
+    path = f'mac/{tool["id"]}/{file}.webp'
+    width, height = screen["size"]
+    return (f'<img class="panel" src="/assets/{path}?v={asset_version(path)}" alt="{e(screen["alt"])}" '
+            f'width="{width}" height="{height}" decoding="async">')
+
+
+def download_link(tool, cls):
+    # GitHub redirects this to the newest release, so it never needs a rebuild.
+    url = f'https://github.com/{tool["repo"]}/releases/latest/download/{tool["name"]}.zip'
+    return f'<a class="{cls}" href="{url}">{DOWNLOAD} Download<span class="sr-only"> {e(tool["name"])}</span></a>'
+
+
+def mac_tile(tool, i):
+    a = tool["id"]
+    return f"""
+        <article class="tile wide rise tilt app-tile mac-tile" data-app="{a}" style="--i:{i}">
+          <img class="tile-icon" src="{icon_src(a)}" alt="" width="512" height="512">
+          <p class="kind">{e(tool["kind"])} <span class="status">Free</span></p>
+          <h3><a class="tile-main" href="/{a}/">{e(tool["name"])}<span class="sr-only">: details and release notes</span></a></h3>
+          <p class="tagline">{e(tool["tagline"])}</p>
+          <p class="tile-links"><span class="cue" aria-hidden="true">Details {NEXT}</span>{download_link(tool, "secondary")}</p>
+          {panel(tool, tool["panels"][0])}
+        </article>"""
+
+
+def markdown(text):
+    """The little Markdown the release notes use: paragraphs, "- " lists, bold, code and links."""
+    def inline(line):
+        line = e(line, quote=True)
+        line = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", line)
+        line = re.sub(r"`(.+?)`", r"<code>\1</code>", line)
+        return re.sub(r"\[(.+?)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', line)
+    out = []
+    for block in re.split(r"\n\s*\n", text.replace("\r", "").strip()):
+        # Install steps have their own section on the page.
+        if block.startswith("**Install**"):
+            break
+        if block.startswith("Needs an Apple Silicon Mac"):
+            continue
+        lines = block.split("\n")
+        if all(line.startswith("- ") for line in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(line[2:])}</li>" for line in lines) + "</ul>")
+        else:
+            out.append(f'<p>{inline(" ".join(lines))}</p>')
+    return "".join(out)
+
+
+def releases(tool):
+    return json.loads((CONTENT / "releases" / f'{tool["id"]}.json').read_text())
+
+
+def long_date(iso):
+    day = datetime.date.fromisoformat(iso)
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def fetch_releases():
+    (CONTENT / "releases").mkdir(exist_ok=True)
+    for tool in MAC:
+        raw = subprocess.run(["gh", "api", f'repos/{tool["repo"]}/releases'], check=True, capture_output=True, text=True).stdout
+        notes = [{"version": r["tag_name"].removeprefix("v"), "date": local_date(r["published_at"]), "notes": r["body"]}
+                 for r in json.loads(raw) if not r["draft"] and not r["prerelease"]]
+        path = CONTENT / "releases" / f'{tool["id"]}.json'
+        path.write_text(json.dumps(notes, indent=2, ensure_ascii=False) + "\n")
+        print(f'{tool["name"]}: {len(notes)} releases, latest {notes[0]["version"]}.')
+
+
+def local_date(stamp):
+    return datetime.datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().date().isoformat()
+
+
+def mac_page(tool):
+    a, name = tool["id"], e(tool["name"])
+    history = releases(tool)
+    repo = f'https://github.com/{tool["repo"]}'
+    built = "".join(f"""
+        <div class="tile rise tilt" style="--i:{i};--span:{span}"><span class="num" aria-hidden="true">{i + 1:02d}</span><p>{e(text)}</p></div>"""
+                    for i, (text, span) in enumerate(zip(tool["highlights"], built_spans(tool["highlights"]))))
+    steps = [f"Download {name}, unzip it and move it to your Applications folder.",
+             "Open it. macOS blocks it the first time, because the app isn't notarized by Apple.",
+             "Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>."]
+    install = "".join(f"<li>{step}</li>" for step in steps + tool["install"])
+    keys = ""
+    if tool.get("shortcuts"):
+        rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(what)}</td></tr>' for k, what in tool["shortcuts"])
+        keys = f"""
+    <section class="block" aria-labelledby="keys-title">
+      <h2 class="block-title" id="keys-title">Shortcuts</h2>
+      <div class="tile rise"><table class="keys">{rows}</table></div>
+    </section>
+"""
+    screens = ""
+    if len(tool["screens"]) > 1:
+        shots = "".join(f'\n        {panel(tool, s["file"])}' for s in tool["screens"])
+        screens = f"""
+    <section class="block screens" aria-labelledby="screens-title">
+      <h2 class="block-title" id="screens-title">Screens</h2>
+      <div class="gallery" tabindex="0" role="region" aria-label="{name} screens, scrolls sideways">{shots}
+      </div>
+    </section>
+"""
+    notes = "".join(f"""
+        <article class="tile release rise" style="--i:{i}"><h3>Version {e(r["version"])}</h3><time datetime="{r["date"]}">{long_date(r["date"])}</time>{markdown(r["notes"])}</article>"""
+                    for i, r in enumerate(history[:5]))
+    return head(f'{tool["name"]} — Garrett Franks', f'{tool["name"]}: {tool["tagline"]}', f"/assets/icons/{a}.jpg",
+                ["base.css", "themes.css", "app.css", "mac.css"], f"/{a}/", a, a, scripts=["home.js"]) + f"""<body>
+
+  <header class="app-hero">
+    <a class="back" href="/">{BACK} Garrett Franks</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <img class="hero-icon" src="{icon_src(a)}" alt="" width="512" height="512">
+        <h1>{name}</h1>
+        <p class="hero-kind">{e(tool["kind"])} · Mac</p>
+        <p class="hero-tagline">{e(tool["tagline"])}</p>
+        <div class="hero-actions">{download_link(tool, "hero-store")}<a class="ghost" href="{repo}">{GITHUB_LOGO} Source</a></div>
+        <p class="hero-needs">Free. Needs an Apple Silicon Mac on macOS 14 or later.</p>
+      </div>
+      <div class="hero-panels">{"".join(panel(tool, f) for f in tool["panels"])}</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" aria-labelledby="about-title">
+      <div class="bento overview">
+        <div class="tile rise tilt about" style="--i:0"><h2 id="about-title">About</h2><p>{e(tool["about"])}</p></div>
+        <div class="tile rise tilt" style="--i:1"><p class="label">Latest</p><p class="value">Version {e(history[0]["version"])}</p><a class="tile-link" href="#news">What's new {NEXT}</a></div>
+        <div class="tile rise tilt" style="--i:2"><p class="label">License</p><p class="value">Free and open source</p><a class="tile-link" href="{repo}/blob/main/LICENSE">MIT license {ARROW}</a></div>
+        <div class="tile rise tilt wide" style="--i:3"><p class="label">Built with</p>{chips(tool["stack"])}</div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="install-title">
+      <h2 class="block-title" id="install-title">Install</h2>
+      <div class="tile rise"><ol class="steps">{install}</ol></div>
+      <p class="mac-note">{e(tool["note"])}</p>
+    </section>
+{keys}{screens}
+    <section class="block" aria-labelledby="built-title">
+      <h2 class="block-title" id="built-title">What I built</h2>
+      <div class="bento built">{built}
+      </div>
+    </section>
+
+    <section class="block" id="news" aria-labelledby="news-title">
+      <h2 class="block-title" id="news-title">What's new</h2>
+      <div class="releases">{notes}
+      </div>
+      <a class="all-releases" href="{repo}/releases">All releases on GitHub {ARROW}</a>
+    </section>
+  </main>
+""" + footer()
+
+
 def legal_page(app, slug, title):
     a = app["id"]
     body = (CONTENT / a / f"{slug}.html").read_text().rstrip("\n")
@@ -419,6 +586,8 @@ OG_CARDS = {
     "tyde": ("linear-gradient(135deg, #FF6B7A 0%, #8E2F52 48%, #14121F 100%)", "#FBEEF0"),
     "whispercourt": ("linear-gradient(135deg, #5A4129 0%, #2C2017 50%, #120E0B 100%)", "#EFE3C8"),
     "candidly": ("linear-gradient(135deg, #22C3FF 0%, #3348F5 48%, #1A1050 100%)", "#EEF2FF"),
+    "thump": ("linear-gradient(135deg, #FF9A3A 0%, #C4244F 48%, #2A1033 100%)", "#FFF1EC"),
+    "windowhop": ("linear-gradient(135deg, #22C7E8 0%, #5A33D6 48%, #160D4A 100%)", "#F1EEFF"),
 }
 
 
@@ -468,7 +637,7 @@ def render_icons(tmp):
 def render_og():
     out = ROOT / "assets" / "og"
     out.mkdir(parents=True, exist_ok=True)
-    jobs = [("home", og_home())] + [(app["id"], og_app(app)) for app in APPS]
+    jobs = [("home", og_home())] + [(app["id"], og_app(app)) for app in APPS + MAC]
     with tempfile.TemporaryDirectory() as tmp:
         render_icons(tmp)
         for name, page in jobs:
@@ -508,6 +677,8 @@ def write(path, text):
 
 
 def main():
+    if "--releases" in sys.argv:
+        fetch_releases()
     if "--og" in sys.argv:
         render_og()
     write("index.html", home())
@@ -520,7 +691,9 @@ def main():
         if app["legal"]:
             for slug, title in PAGES:
                 write(f'{app["id"]}/{slug}/index.html', legal_page(app, slug, title))
-    print(f"Built home, 404 and {len(APPS)} apps.")
+    for tool in MAC:
+        write(f'{tool["id"]}/index.html', mac_page(tool))
+    print(f"Built home, 404, {len(APPS)} apps and {len(MAC)} Mac utilities.")
 
 
 if __name__ == "__main__":

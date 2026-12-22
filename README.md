@@ -11,6 +11,8 @@ Garrett Franks's site: the home page, and each app's page, privacy policy, terms
 | FieldFrog | `/fieldfrog/` | (its own site) | | |
 | Whisper Court | `/whispercourt/` | `/whispercourt/privacy/` | `/whispercourt/terms/` | `/whispercourt/support/` |
 | Candidly | `/candidly/` | `/candidly/privacy/` | `/candidly/terms/` | `/candidly/support/` |
+| Thump (Mac) | `/thump/` | | | |
+| WindowHop (Mac) | `/windowhop/` | | | |
 
 These are the URLs to give App Store Connect. Don't rename an app's folder once it's live. `/pyllar/` redirects to `/fieldfrog/`, its new name; `REDIRECTS` in `build.py` makes such pages.
 
@@ -30,6 +32,16 @@ The HTML pages are generated. Edit `content/`, then run `python3 -I build.py` an
 1. Add it to `content/apps.json` and, if it has `legal: true`, create `content/<id>/privacy.html`, `terms.html` and `support.html`.
 2. Add its icon as `assets/icons/<id>.jpg`, its colors (including `--glow`) to `assets/themes.css` and `OG_CARDS` in `build.py`, its raw screenshot folder to `SOURCES` in `tools/frame_screens.py` (FieldFrog's raw captures live in `tools/screens/fieldfrog`), and at least two `screens` to `apps.json`; then run `python3 -I tools/frame_screens.py <id>`.
 3. Run `python3 -I build.py --og`, commit and push.
+
+## Mac utilities
+
+Thump and WindowHop are listed in `content/mac.json`, with their own section on the home page. Download buttons point at the newest GitHub release's `<Name>.zip`, so they never need a rebuild. The version number and "What's new" do. After publishing a release, run this, commit and push:
+
+```bash
+python3 -I build.py --releases
+```
+
+It saves the notes to `content/releases/<id>.json`. The page skips a `**Install**` section and any paragraph starting "Needs an Apple Silicon Mac", since it has its own install steps. Their styles are in `assets/mac.css` and their screens, made with sample data, in `assets/mac/<id>/`.
 
 ## Framing screens
 

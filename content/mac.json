@@ -1,0 +1,57 @@
+[
+  {
+    "id": "thump",
+    "name": "Thump",
+    "kind": "System monitor",
+    "repo": "gfranks/Thump",
+    "tagline": "CPU, GPU, memory, network, disk and sensors in your menu bar, each with a detailed dropdown.",
+    "about": "A native system monitor for Apple Silicon Macs, in the spirit of iStat Menus. Show each reading as a number, a graph or a bar, in the colors you pick, as separate items or one combined item. Click any of them for history, every core by type, temperatures, fan speeds and the busiest processes. It needs no special permissions and makes no network requests.",
+    "highlights": [
+      "Temperatures, fan speeds and total power read straight from the Mac's System Management Controller through a small C layer, with sensors found by name prefix because each chip labels them differently.",
+      "One sample takes about 4 ms on an M5 Max, and menu bar items redraw only when what they show has changed.",
+      "Every core listed by type, so you can see whether work lands on the fast cores or the efficient ones.",
+      "Tests that check memory, network, disk and CPU readings against macOS's own tools."
+    ],
+    "stack": ["Swift", "SwiftUI", "AppKit", "C", "IOKit", "Mach APIs"],
+    "note": "Sensors are checked on an M5 Max Mac Studio. Other chips may show fewer of them, and the battery item hasn't been tried on a MacBook yet.",
+    "install": [],
+    "panels": ["cpu", "overview"],
+    "screens": [
+      {"file": "cpu", "size": [580, 1016], "alt": "Thump's CPU dropdown: a usage graph, a bar for every core, load average, uptime and the busiest apps"},
+      {"file": "overview", "size": [580, 498], "alt": "Thump's combined dropdown: one row each for CPU, GPU, memory, network, disk and sensors, with small graphs"},
+      {"file": "memory", "size": [580, 946], "alt": "Thump's memory dropdown: used, app, wired, compressed and cached memory, and the apps using the most"},
+      {"file": "network", "size": [580, 614], "alt": "Thump's network dropdown: download and upload graph, speeds, totals since startup and local IP address"},
+      {"file": "sensors", "size": [580, 704], "alt": "Thump's sensors dropdown: CPU, GPU and SSD temperatures, total power and two fan speeds"},
+      {"file": "settings", "size": [920, 1658], "alt": "Thump's settings: a style and color for each menu bar item, plus appearance and general options"}
+    ]
+  },
+  {
+    "id": "windowhop",
+    "name": "WindowHop",
+    "kind": "Window manager",
+    "repo": "gfranks/WindowHop",
+    "tagline": "Send windows to another display, or snap them into place, without touching the mouse.",
+    "about": "A native replacement for SizeUp, which needs Rosetta. Move the front window between displays, snap it to a half or a quarter, fill the screen, center it, or put it back where it was. It starts with SizeUp's default shortcuts, so your fingers already know it, and every one can be changed.",
+    "highlights": [
+      "Windows keep their relative position and size when they hop between displays of different shapes, and fixed-size windows keep their proportions of free space.",
+      "Snap Back remembers where a window was before the first shortcut, until you move it by hand.",
+      "Windows are moved through the Accessibility API, with handling for apps that enforce a minimum size or animate their own moves.",
+      "A shortcut recorder that takes any key combination and flags the ones macOS refuses."
+    ],
+    "stack": ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Carbon hotkeys"],
+    "note": "Moving windows between Spaces isn't included, because macOS has no public way to do it. Quit SizeUp first if you still run it.",
+    "install": ["Turn on WindowHop in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, which macOS requires for moving windows. After an update, you may need to remove it from that list and add it again."],
+    "panels": ["settings-dark"],
+    "shortcuts": [
+      ["⌃⌥ ← →", "Previous or next display"],
+      ["⌃⌥⌘ ← → ↑ ↓", "Left, right, top or bottom half"],
+      ["⌃⌥⇧ ← ↑ ↓ →", "Upper left, upper right, lower left or lower right quarter"],
+      ["⌃⌥⌘ M", "Fill the screen"],
+      ["⌃⌥⌘ C", "Center"],
+      ["⌃⌥⌘ /", "Snap back"]
+    ],
+    "screens": [
+      {"file": "settings-dark", "size": [840, 1048], "alt": "WindowHop's settings: every action with its keyboard shortcut, each one editable"}
+    ]
+  }
+]

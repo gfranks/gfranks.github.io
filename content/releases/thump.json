@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.2.1",
+    "date": "2026-12-22",
+    "notes": "Fixes a rare case where two copies could start at once and show every menu bar item twice. Thump is now also open source under the MIT license.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**."
+  },
+  {
+    "version": "1.2",
+    "date": "2026-12-21",
+    "notes": "**Use colors in the menu bar** now colors only graphs and bars by default. To color the text as well, turn on **Color the text too** in Settings.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**."
+  },
+  {
+    "version": "1.1",
+    "date": "2026-12-21",
+    "notes": "Menu bar text can now use each item's color, not just graphs and bars: turn on **Use colors in the menu bar** in Settings.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**."
+  },
+  {
+    "version": "1.0",
+    "date": "2026-12-21",
+    "notes": "First release of Thump, a native macOS menu bar system monitor.\n\n- CPU, GPU, memory, network, disk, sensors and battery, each with a detailed dropdown\n- Value, graph or bar styles with your own colors, as separate items or one combined item\n- No special permissions, no network requests\n\n**Install** (Apple Silicon, macOS 14 or later)\n\n1. Download `Thump.zip`, unzip it and move the app to Applications.\n2. Open it. The app isn't notarized by Apple, so macOS blocks it the first time: go to System Settings → Privacy & Security and click **Open Anyway**.\n"
+  }
+]
