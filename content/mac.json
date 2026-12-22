@@ -30,16 +30,16 @@
     "name": "WindowHop",
     "kind": "Window manager",
     "repo": "gfranks/WindowHop",
-    "tagline": "Send windows to another display, or snap them into place, without touching the mouse.",
-    "about": "A native replacement for SizeUp, which needs Rosetta. Move the front window between displays, snap it to a half or a quarter, fill the screen, center it, or put it back where it was. It starts with SizeUp's default shortcuts, so your fingers already know it, and every one can be changed.",
+    "tagline": "Send windows to another display, or snap them into place, with a shortcut or a drag to the screen edge.",
+    "about": "A native replacement for SizeUp, which needs Rosetta. Move the front window between displays, snap it to a half or a quarter, fill the screen, center it, or put it back where it was. Prefer the mouse? Turn on drag to snap and drop a window on a screen edge or corner. It starts with SizeUp's default shortcuts, so your fingers already know it, and every one can be changed.",
     "highlights": [
       "Windows keep their relative position and size when they hop between displays of different shapes, and fixed-size windows keep their proportions of free space.",
-      "Snap Back remembers where a window was before the first shortcut, until you move it by hand.",
+      "Snap Back remembers where a window was before the first shortcut or drag, until you move it by hand.",
       "Windows are moved through the Accessibility API, with handling for apps that enforce a minimum size or animate their own moves.",
       "A shortcut recorder that takes any key combination and flags the ones macOS refuses."
     ],
     "stack": ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Carbon hotkeys"],
-    "note": "Moving windows between Spaces isn't included, because macOS has no public way to do it. Quit SizeUp first if you still run it.",
+    "note": "Moving windows between Spaces isn't included, because macOS has no public way to do it. Quit SizeUp first if you still run it. Drag to snap starts off, because macOS 15 and later has its own version. Turn that one off in Desktop & Dock before using this one.",
     "install": ["Turn on WindowHop in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, which macOS requires for moving windows. After an update, you may need to remove it from that list and add it again."],
     "panels": ["settings-dark"],
     "shortcuts": [
@@ -48,10 +48,12 @@
       ["⌃⌥⇧ ← ↑ ↓ →", "Upper left, upper right, lower left or lower right quarter"],
       ["⌃⌥⌘ M", "Fill the screen"],
       ["⌃⌥⌘ C", "Center"],
-      ["⌃⌥⌘ /", "Snap back"]
+      ["⌃⌥⌘ /", "Snap back"],
+      ["Drag to an edge", "Left, right or bottom half, or fill the screen at the top"],
+      ["Drag to a corner", "That quarter"]
     ],
     "screens": [
-      {"file": "settings-dark", "size": [840, 1048], "alt": "WindowHop's settings: every action with its keyboard shortcut, each one editable"}
+      {"file": "settings-dark", "size": [840, 1196], "alt": "WindowHop's settings: every action with its keyboard shortcut, each one editable, and a switch for snapping windows dragged to a screen edge"}
     ]
   }
 ]
