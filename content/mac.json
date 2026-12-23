@@ -31,11 +31,12 @@
     "kind": "Window manager",
     "repo": "gfranks/WindowHop",
     "tagline": "Send windows to another display, or snap them into place, with a shortcut or a drag to the screen edge.",
-    "about": "A native replacement for SizeUp, which needs Rosetta. Move the front window between displays, snap it to a half or a quarter, fill the screen, center it, or put it back where it was. Prefer the mouse? Turn on drag to snap and drop a window on a screen edge or corner. It starts with SizeUp's default shortcuts, so your fingers already know it, and every one can be changed.",
+    "about": "A native replacement for SizeUp, which needs Rosetta. Move the front window between displays, snap it to a half or a quarter, fill the screen, center it, or put it back where it was. Prefer the mouse? Turn on drag to snap and drop a window on a screen edge or corner. It can also put windows back on their own display after your displays sleep and wake. It starts with SizeUp's default shortcuts, so your fingers already know it, and every one can be changed.",
     "highlights": [
       "Windows keep their relative position and size when they hop between displays of different shapes, and fixed-size windows keep their proportions of free space.",
       "Snap Back remembers where a window was before the first shortcut or drag, until you move it by hand.",
       "Windows are moved through the Accessibility API, with handling for apps that enforce a minimum size or animate their own moves.",
+      "Displays can drop out several times in the first seconds after waking, and macOS moves their windows each time. WindowHop waits for them to settle, then returns each window to its own display.",
       "A shortcut recorder that takes any key combination and flags the ones macOS refuses."
     ],
     "stack": ["Swift", "SwiftUI", "AppKit", "Accessibility API", "Carbon hotkeys"],
@@ -53,7 +54,7 @@
       ["Drag to a corner", "That quarter"]
     ],
     "screens": [
-      {"file": "settings-dark", "size": [840, 1196], "alt": "WindowHop's settings: every action with its keyboard shortcut, each one editable, and a switch for snapping windows dragged to a screen edge"}
+      {"file": "settings-dark", "size": [840, 1342], "alt": "WindowHop's settings: every action with its keyboard shortcut, each one editable, and switches for snapping dragged windows and putting windows back when displays wake"}
     ]
   }
 ]
