@@ -1,5 +1,10 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-23",
+    "notes": "Fixes a black wallpaper that could appear when Burrow started while the Mac was locked or its displays were asleep. Your normal wallpaper now shows until Burrow has something to draw, and a paused scene shows a still picture.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**.\n"
+  },
+  {
     "version": "1.0",
     "date": "2026-12-23",
     "notes": "First release of Burrow, a native live wallpaper for the Mac.\n\n- Three scenes drawn live on the GPU: Gradient, Starfield and Waves\n- Or loop your own video, without sound\n- The same wallpaper everywhere, or a different one on each display\n- Pauses by itself on any display that is covered, asleep or locked\n- No special permissions, no network requests\n\n**Install** (Apple Silicon, macOS 14 or later)\n\n1. Download `Burrow.zip`, unzip it and move the app to Applications.\n2. Open it. The app isn't notarized by Apple, so macOS blocks it the first time: go to System Settings → Privacy & Security and click **Open Anyway**.\n"
