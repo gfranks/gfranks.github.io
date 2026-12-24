@@ -36,6 +36,11 @@
   --accent: #5B31DE; --accent-ink: #ffffff; --hero-top: #5A33D6; --hero-bottom: #160D4A; --hero-ink: #F1EEFF;
   --card-border: rgba(23, 18, 58, 0.10); --rule: rgba(23, 18, 58, 0.12); --glow: #22C7E8;
 }
+[data-app="burrow"] {
+  --bg: #FDF8FC; --bg-app: #F8EFF7; --text: #241338; --text-secondary: #6E5A7E;
+  --accent: #A02C80; --accent-ink: #ffffff; --hero-top: #8E2F86; --hero-bottom: #1B1B52; --hero-ink: #FDEFF6;
+  --card-border: rgba(36, 19, 56, 0.10); --rule: rgba(36, 19, 56, 0.12); --glow: #FF8A5C;
+}
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-app="arkive"] {
@@ -72,5 +77,10 @@
     --bg: #1A1634; --bg-app: #100D22; --text: #F0EEFF; --text-secondary: #A49FCB;
     --accent: #A78BFF; --accent-ink: #100D22; --hero-top: #4425B4; --hero-bottom: #100D22;
     --card-border: rgba(240, 238, 255, 0.10); --rule: rgba(240, 238, 255, 0.12);
+  }
+  :root:not([data-theme="light"])[data-app="burrow"] {
+    --bg: #211533; --bg-app: #150D24; --text: #F8ECF6; --text-secondary: #B39FC2;
+    --accent: #F07CC4; --accent-ink: #211533; --hero-top: #6B2470; --hero-bottom: #150D24;
+    --card-border: rgba(248, 236, 246, 0.10); --rule: rgba(248, 236, 246, 0.12);
   }
 }

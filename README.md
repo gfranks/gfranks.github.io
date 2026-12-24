@@ -13,6 +13,7 @@ Garrett Franks's site: the home page, and each app's page, privacy policy, terms
 | Candidly | `/candidly/` | `/candidly/privacy/` | `/candidly/terms/` | `/candidly/support/` |
 | Thump (Mac) | `/thump/` | | | |
 | WindowHop (Mac) | `/windowhop/` | | | |
+| Burrow (Mac) | `/burrow/` | | | |
 
 These are the URLs to give App Store Connect. Don't rename an app's folder once it's live. `/pyllar/` redirects to `/fieldfrog/`, its new name; `REDIRECTS` in `build.py` makes such pages.
 
@@ -35,7 +36,7 @@ The HTML pages are generated. Edit `content/`, then run `python3 -I build.py` an
 
 ## Mac utilities
 
-Thump and WindowHop are listed in `content/mac.json`, with their own section on the home page. Download buttons point at the newest GitHub release's `<Name>.zip`, so they never need a rebuild. The version number and "What's new" do. After publishing a release, run this, commit and push:
+Thump, WindowHop and Burrow are listed in `content/mac.json`, with their own section on the home page. Download buttons point at the newest GitHub release's `<Name>.zip`, so they never need a rebuild. The version number and "What's new" do. After publishing a release, run this, commit and push:
 
 ```bash
 python3 -I build.py --releases

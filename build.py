@@ -588,6 +588,7 @@ OG_CARDS = {
     "candidly": ("linear-gradient(135deg, #22C3FF 0%, #3348F5 48%, #1A1050 100%)", "#EEF2FF"),
     "thump": ("linear-gradient(135deg, #FF9A3A 0%, #C4244F 48%, #2A1033 100%)", "#FFF1EC"),
     "windowhop": ("linear-gradient(135deg, #22C7E8 0%, #5A33D6 48%, #160D4A 100%)", "#F1EEFF"),
+    "burrow": ("linear-gradient(135deg, #FF8A5C 0%, #A02C80 48%, #1B1B52 100%)", "#FDEFF6"),
 }
 
 
