@@ -63,22 +63,23 @@
     "kind": "Live wallpaper",
     "repo": "gfranks/Burrow",
     "tagline": "A moving wallpaper behind your desktop icons, drawn live by your Mac or looped from your own video.",
-    "about": "A native live wallpaper for Apple Silicon Macs. Pick a slow gradient, a starfield or waves at sunset, or loop a video of your own. Use one wallpaper everywhere or a different one on each display. Your desktop icons and clicks work as usual, and it pauses by itself when a display is covered, asleep or locked. It needs no special permissions and makes no network requests.",
+    "about": "A native live wallpaper for Apple Silicon Macs. Pick a slow gradient, a starfield or waves at sunset, or loop a video of your own. Use one wallpaper everywhere or a different one on each display. Your desktop icons and clicks work as usual, and it pauses by itself when a display is covered, asleep or locked. It can also be your screen saver, and set a matching still for the lock screen. It needs no special permissions and makes no network requests.",
     "highlights": [
       "Scenes are Metal shaders drawn at each display's own resolution and shape, so an ultrawide gets the whole picture instead of a stretched one.",
       "Every motion in a scene repeats a whole number of times an hour, so the loop has no visible seam.",
       "Each display pauses on its own when windows cover it, and a scene picks up exactly where it stopped.",
+      "The screen saver ships inside the app and shares its drawing code, so it always plays what you picked in Burrow.",
       "Tests that render every scene, compare the start and end of its loop, and check the wallpaper's place and size on each connected display."
     ],
-    "stack": ["Swift", "SwiftUI", "AppKit", "Metal", "AVFoundation"],
-    "note": "The lock screen keeps your normal macOS wallpaper. macOS may ask before Burrow opens a video kept in Desktop, Documents or Downloads.",
+    "stack": ["Swift", "SwiftUI", "AppKit", "Metal", "AVFoundation", "ScreenSaver"],
+    "note": "The password prompt shows a still picture, because macOS only animates its own wallpapers there. macOS may ask before Burrow opens a video kept in Desktop, Documents or Downloads.",
     "install": ["Click the rabbit ears in the menu bar to change scenes or open Settings."],
     "panels": ["waves", "settings"],
     "screens": [
       {"file": "waves", "size": [870, 960], "alt": "Burrow's Waves scene: a low sun over layers of rolling purple waves"},
       {"file": "stars", "size": [870, 960], "alt": "Burrow's Starfield scene: small white stars on a dark violet sky"},
       {"file": "gradient", "size": [870, 960], "alt": "Burrow's Gradient scene: soft teal, blue, violet and pink light blending together"},
-      {"file": "settings", "size": [920, 770], "alt": "Burrow's settings: the wallpaper, an option for a different one on each display, frame rate, pause and launch at login"}
+      {"file": "settings", "size": [920, 1214], "alt": "Burrow's settings: the wallpaper, screen saver and lock screen switches, frame rate, pause and launch at login"}
     ]
   }
 ]
