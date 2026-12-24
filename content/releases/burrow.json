@@ -1,5 +1,10 @@
 [
   {
+    "version": "1.2",
+    "date": "2026-12-24",
+    "notes": "Your wallpapers now live in one folder, with previews of everything in it.\n\n- A new Wallpapers tab shows the built-in scenes and all your own files. Point at one to see it move, click it to switch\n- Pictures work too: JPEG, PNG, HEIC, TIFF, WebP, AVIF and BMP, on the desktop, the lock screen and in the screen saver\n- Add files with the Add button or by dragging them in. Burrow copies them and never replaces a file with the same name\n- The folder is `Movies/Burrow` in your home folder unless you change it, and files you put there yourself appear on their own\n- Right-click a file to show it in Finder or move it to the Trash\n- If the video you're using is deleted or moved, Burrow goes back to a built-in scene\n\nA video you picked in an earlier version keeps playing.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**.\n"
+  },
+  {
     "version": "1.1",
     "date": "2026-12-23",
     "notes": "Burrow can now carry on when you step away from your Mac.\n\n- Use Burrow as your screen saver: it plays whatever scene or video you've picked, including after the Mac locks. Turn it on in Settings, then choose Burrow once in System Settings\n- Match the lock screen: sets your macOS wallpaper to a still of your scene or video, so the password prompt matches\n- Both are off by default. If you use one of Apple's moving wallpapers, you'll need to pick it again after turning off the lock screen option\n\nIf macOS blocks the screen saver the first time, go to System Settings → Privacy & Security and click **Open Anyway**.\n\nNeeds an Apple Silicon Mac on macOS 14 or later. The app isn't notarized, so on first launch go to System Settings → Privacy & Security and click **Open Anyway**.\n"
