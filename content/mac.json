@@ -63,13 +63,14 @@
     "kind": "Live wallpaper",
     "repo": "gfranks/Burrow",
     "tagline": "A moving wallpaper behind your desktop icons, drawn live by your Mac or looped from your own video.",
-    "about": "A native live wallpaper for Apple Silicon Macs. Pick a slow gradient, a starfield or waves at sunset, or use your own videos and pictures. Everything sits in one folder, with previews that move when you point at them. Use one wallpaper everywhere or a different one on each display. Your desktop icons and clicks work as usual, and it pauses by itself when a display is covered, asleep or locked. It can also be your screen saver, and set a matching still for the lock screen. It needs no special permissions and makes no network requests.",
+    "about": "A native live wallpaper for Apple Silicon Macs. Pick a slow gradient, a starfield or waves at sunset, or use your own videos and pictures. Everything sits in one folder, with previews that move when you point at them. Use one wallpaper everywhere or a different one on each display, and choose whether it fills the screen or shows the whole picture. Your desktop icons and clicks work as usual, and it pauses by itself when a display is covered, asleep or locked. It can also be your screen saver, and set a matching still for the lock screen. It needs no special permissions and makes no network requests.",
     "highlights": [
       "Scenes are Metal shaders drawn at each display's own resolution and shape, so an ultrawide gets the whole picture instead of a stretched one.",
       "Every motion in a scene repeats a whole number of times an hour, so the loop has no visible seam.",
       "Each display pauses on its own when windows cover it, and a scene picks up exactly where it stopped.",
       "The screen saver ships inside the app and shares its drawing code, so it always plays what you picked in Burrow.",
       "The library is an ordinary folder, so files added in Finder show up on their own and there's no separate list to get out of step.",
+      "On a display with a different shape, Fit shows the whole picture over a blurred copy of itself instead of black bars, and switching doesn't restart the video.",
       "Tests that render every scene, compare the start and end of its loop, and check the wallpaper's place and size on each connected display."
     ],
     "stack": ["Swift", "SwiftUI", "AppKit", "Metal", "AVFoundation", "ScreenSaver"],
