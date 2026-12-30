@@ -437,3 +437,8 @@ a.secondary:hover { opacity: 1; text-decoration: underline; }
   .peek, .rotator span { transition: none; }
   .app-tile:hover .peek { translate: none; }
 }
+
+/* Games sit in a night band: the one dark stretch on the page. */
+.games-work { margin-top: clamp(56px, 8vw, 88px); padding: clamp(44px, 6vw, 72px) 0; background: #110c24; box-shadow: 0 0 0 100vmax #110c24; clip-path: inset(0 -100vmax); }
+.games-work .section-title { color: #cdbfe6; }
+.games-work .tile { box-shadow: 0 0 0 1px #ffffff14, 0 18px 60px -18px #7a5cff66; }
