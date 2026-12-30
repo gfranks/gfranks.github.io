@@ -351,6 +351,9 @@ a.secondary:hover { opacity: 1; text-decoration: underline; }
 .rear { right: 36%; bottom: -132px; transform: rotate(-7deg); }
 .big .peek { right: 7%; bottom: -12%; height: 62%; transform: rotate(5deg); }
 .big .rear { right: 43%; bottom: -19%; transform: rotate(-8deg); }
+.peek.device-wide { height: 168px; right: -28px; bottom: -40px; transform: rotate(-4deg); }
+.rear.device-wide { right: 38%; bottom: -84px; transform: rotate(5deg); }
+.games-work { padding-top: clamp(56px, 8vw, 88px); }
 .app-tile:hover .peek { translate: 0 -12px; }
 
 .section-title {

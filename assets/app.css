@@ -135,6 +135,9 @@ a.hero-store:hover { transform: translateY(-2px); }
 }
 .hero-phones .rear { transform: translateX(-88%) rotate(-8deg); bottom: -18%; animation-delay: 0.08s; }
 .hero-phones .front { transform: translateX(-24%) rotate(4deg); }
+.hero-phones .phone.device-wide { height: 38%; bottom: 10%; }
+.hero-phones .rear.device-wide { transform: translateX(-44%) rotate(-5deg); bottom: 44%; }
+.hero-phones .front.device-wide { transform: translateX(-28%) rotate(3deg); }
 @keyframes lift { from { translate: 0 90px; } }
 
 main {
@@ -246,6 +249,7 @@ a.tile-link:hover { text-decoration: underline; }
   filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.18));
   color: transparent;
 }
+.gallery .shot.device-wide { height: clamp(190px, 34vh, 300px); }
 
 .arch { display: grid; }
 .tier {

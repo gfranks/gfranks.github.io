@@ -10,6 +10,7 @@ Garrett Franks's site: the home page, and each app's page, privacy policy, terms
 | Tydé | `/tyde/` | `/tyde/privacy/` | `/tyde/terms/` | `/tyde/support/` |
 | FieldFrog | `/fieldfrog/` | (its own site) | | |
 | Whisper Court | `/whispercourt/` | `/whispercourt/privacy/` | `/whispercourt/terms/` | `/whispercourt/support/` |
+| Glimmerfen | `/glimmerfen/` | `/glimmerfen/privacy/` | `/glimmerfen/terms/` | `/glimmerfen/support/` |
 | Candidly | `/candidly/` | `/candidly/privacy/` | `/candidly/terms/` | `/candidly/support/` |
 | Thump (Mac) | `/thump/` | | | |
 | WindowHop (Mac) | `/windowhop/` | | | |
@@ -19,9 +20,9 @@ These are the URLs to give App Store Connect. Don't rename an app's folder once 
 
 ## Editing
 
-The HTML pages are generated. Edit `content/`, then run `python3 -I build.py` and commit everything. Run `python3 -I build.py --og` instead when anything on a share image changes (an app's name, kind, tagline or icon, or the role line); it re-renders `assets/og/*.jpg`, `favicon.ico` and `assets/apple-touch-icon.png` (from `assets/favicon.svg`) with headless Chrome.
+The HTML pages are generated. Edit `content/`, then run `python3 -I build.py` and commit everything. Run `python3 -I build.py --og` instead when anything on a share image changes (an app's name, kind, tagline or icon, or the role line); it re-renders `assets/og/*.jpg`, `favicon.ico` and `assets/apple-touch-icon.png` (from `assets/favicon.svg`) with headless Chrome (set `CHROME=/path/to/chrome` if Google Chrome isn't installed). Another Chrome renders every image slightly differently, so when only one app changed, put the others back with `git checkout` and run `build.py` again.
 
-- `content/apps.json`: contact email, GitHub and LinkedIn links, and per app its id (the folder name), name, kind, platforms, status, tagline, about text, highlights ("What I built"), stack, `screens` (the framed phones, each a `file` and its `alt` text, in display order: the first peeks out of the app's home page tile, the first two stand in its app page hero, and all of them fill its gallery), `screenStyle` (`"store"` shows finished App Store images unframed with rounded corners instead of framed captures), `featured` (one app gets the big home page tile; otherwise the first), App Store link or website, and whether it has legal pages here (`legal`).
+- `content/apps.json`: contact email, GitHub and LinkedIn links, and per app its id (the folder name), name, kind, platforms, status, tagline, about text, highlights ("What I built"), stack, `screens` (the framed phones, each a `file` and its `alt` text, in display order: the first peeks out of the app's home page tile, the first two stand in its app page hero, and all of them fill its gallery), `screenStyle` (`"store"` shows finished App Store images unframed with rounded corners instead of framed captures), `screenStyle` `"wide"` (a landscape game: the raw captures, unframed), `group` (`"games"` moves an app from "Selected work" to the home page's Games section), `featured` (one app gets the big home page tile; otherwise the first), App Store link or website, and whether it has legal pages here (`legal`).
 - `build.py`: the role line, intro and the "What I work with" skills list.
 - `assets/devices/<app>/<file>.webp`: each screen framed in an iPhone, made by `tools/frame_screens.py`.
 - `content/<app>/privacy.html`, `terms.html`, `support.html`: the page body. Update the `Last updated` line when a policy changes.

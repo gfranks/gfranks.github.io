@@ -28,6 +28,7 @@ SOURCES = {
     "tyde": PERSONAL / "Tyde/AppStoreScreenshots/raw",
     "whispercourt": PERSONAL / "WhisperCourt/store-screenshots/input/iphone",
     "candidly": PERSONAL / "Candidly/store-screenshots/output/iphone",
+    "glimmerfen": PERSONAL / "Glimmerfen/store-screenshots/input/iphone",
 }
 
 
@@ -55,7 +56,10 @@ def main(ids):
         out.mkdir(parents=True, exist_ok=True)
         for screen in app["screens"]:
             shot = Image.open(SOURCES[app["id"]] / f'{screen["file"]}.png').convert("RGB")
-            if app.get("screenStyle") == "store":
+            if app.get("screenStyle") == "wide":
+                # A landscape game: the capture itself, HEIGHT px wide, with its corners rounded in CSS.
+                device = shot.resize((HEIGHT, round(shot.height * HEIGHT / shot.width)), Image.LANCZOS)
+            elif app.get("screenStyle") == "store":
                 device = shot.resize((round(shot.width * HEIGHT / shot.height), HEIGHT), Image.LANCZOS)
             else:
                 device = F.framed_device(shot, frame, mask, screen_box).resize(size, Image.LANCZOS)

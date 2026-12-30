@@ -10,6 +10,7 @@ import datetime
 import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -26,7 +27,7 @@ APPS = SITE["apps"]
 MAC = json.loads((CONTENT / "mac.json").read_text())
 SITE_URL = "https://gfranks.github.io"
 YEAR = 2026
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 ROLE = "Mobile technical lead · iOS & Android"
 INTRO = ("I lead mobile teams and build apps end to end, from the first sketch to the App Store: "
@@ -37,7 +38,7 @@ NOW = [("Mobile technical lead", "Wahoo Fitness", "https://www.wahoofitness.com"
 
 ROTATING = ["iPhone", "iPad", "Android", "the web"]
 
-DEVICE_SIZE = {"framed": (538, 1100), "store": (506, 1100)}
+DEVICE_SIZE = {"framed": (538, 1100), "store": (506, 1100), "wide": (1100, 506)}
 
 PAGES = [("privacy", "Privacy Policy"), ("terms", "Terms of Use"), ("support", "Support")]
 
@@ -129,6 +130,7 @@ def primary_link(app, cls):
     if app["website"]:
         host = app["website"].split("//", 1)[1]
         return f'<a class="{cls}" href="{e(app["website"])}">{e(host)} {ARROW}</a>'
+    return ""
     return f'<span class="{cls} soon">Coming soon to the App Store</span>'
 
 
@@ -163,11 +165,11 @@ def rotator():
     return f'<span class="rotator" aria-hidden="true">{words}</span><span class="sr-only">{e(spoken)}</span>'
 
 
-def app_tile(app, i, big):
+def app_tile(app, i, big, count, wide=False):
     a = app["id"]
     screens = app["screens"]
     peek = device(app, screens[1], "peek rear") + device(app, screens[0], "peek front")
-    size = " big" if big else (" wide" if i == len(APPS) - 1 and len(APPS) % 2 == 0 else "")
+    size = " big" if big else (" wide" if wide or (i == count - 1 and count % 2 == 0) else "")
     return f"""
         <article class="tile rise tilt app-tile{size}" data-app="{a}" style="--i:{i}">
           <img class="tile-icon" src="{icon_src(a)}" alt="" width="512" height="512">
@@ -180,9 +182,12 @@ def app_tile(app, i, big):
 
 
 def home():
-    featured = next((app for app in APPS if app.get("featured")), APPS[0])
-    ordered = [featured] + [app for app in APPS if app is not featured]
-    tiles = "".join(app_tile(app, i, app is featured) for i, app in enumerate(ordered))
+    work = [app for app in APPS if app.get("group") != "games"]
+    featured = next((app for app in work if app.get("featured")), work[0])
+    ordered = [featured] + [app for app in work if app is not featured]
+    tiles = "".join(app_tile(app, i, app is featured, len(ordered)) for i, app in enumerate(ordered))
+    games = [app for app in APPS if app.get("group") == "games"]
+    game_tiles = "".join(app_tile(app, i, False, 0, wide=True) for i, app in enumerate(games))
     groups = "".join(f"""
         <div class="tile rise tilt{' skill-lead' if i < 2 else ''}" style="--i:{i}">
           <h3>{e(title)}</h3>
@@ -216,6 +221,12 @@ def home():
     <section class="work" aria-labelledby="work-title">
       <h2 class="section-title" id="work-title">Selected work</h2>
       <div class="bento app-tiles">{tiles}
+      </div>
+    </section>
+
+    <section class="work games-work" aria-labelledby="games-title">
+      <h2 class="section-title" id="games-title">Games</h2>
+      <div class="bento app-tiles">{game_tiles}
       </div>
     </section>
 
@@ -585,6 +596,7 @@ OG_CARDS = {
     "fieldfrog": ("linear-gradient(135deg, #5BBE8A 0%, #2F7D4F 48%, #1C191B 100%)", "#F7F2E8"),
     "tyde": ("linear-gradient(135deg, #FF6B7A 0%, #8E2F52 48%, #14121F 100%)", "#FBEEF0"),
     "whispercourt": ("linear-gradient(135deg, #5A4129 0%, #2C2017 50%, #120E0B 100%)", "#EFE3C8"),
+    "glimmerfen": ("linear-gradient(135deg, #7B4FD0 0%, #2B1B5E 48%, #0D0A1C 100%)", "#FFE7B0"),
     "candidly": ("linear-gradient(135deg, #22C3FF 0%, #3348F5 48%, #1A1050 100%)", "#EEF2FF"),
     "thump": ("linear-gradient(135deg, #FF9A3A 0%, #C4244F 48%, #2A1033 100%)", "#FFF1EC"),
     "windowhop": ("linear-gradient(135deg, #22C7E8 0%, #5A33D6 48%, #160D4A 100%)", "#F1EEFF"),

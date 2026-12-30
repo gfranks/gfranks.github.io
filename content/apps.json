@@ -522,7 +522,8 @@
             }
           ]
         }
-      ]
+      ],
+      "group": "games"
     },
     {
       "id": "candidly",
@@ -666,6 +667,107 @@
             {
               "name": "macOS Screen Sharing",
               "detail": "Built in, nothing to install"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glimmerfen",
+      "name": "Glimmerfen",
+      "group": "games",
+      "kind": "Puzzle platformer",
+      "platforms": "iPhone",
+      "status": "Coming soon",
+      "tagline": "Carry a lantern through a dark fen. Its color changes what's real.",
+      "about": "Amber light makes ghost ledges solid, blue freezes water, violet wakes old machines and rose makes crates lighter than air. Forty-five rooms across three chapters, five walkers who each reach places the others can't, a firefly hidden in every room, and no ads or in-app purchases.",
+      "highlights": [
+        "Every rule lives in a deterministic 120 Hz simulation in its own Swift package, with no UI code, so a recorded run replays exactly and each rule has a test.",
+        "A solver proves every room can be beaten, that its light puzzle can't be skipped, and that each walker's keepsake can only be reached by that walker.",
+        "All art is drawn in code and all sound and music is synthesized, so apart from its icon the app ships no image or audio files.",
+        "SpriteKit scenes with SwiftUI menus, a multiply light map for the lantern, and touch, controller and keyboard input."
+      ],
+      "stack": [
+        "Swift 6",
+        "SpriteKit",
+        "SwiftUI",
+        "AVAudioEngine",
+        "Swift Testing",
+        "Swift Package Manager"
+      ],
+      "screenStyle": "wide",
+      "screens": [
+        {
+          "file": "02-drowned-mill",
+          "alt": "A newt with a lantern riding a platform on a mill wheel"
+        },
+        {
+          "file": "04-map",
+          "alt": "The map: a hill of lit lamps under the moon"
+        },
+        {
+          "file": "01-low-reeds",
+          "alt": "A giant heron watching a walker cross frozen water"
+        },
+        {
+          "file": "03-glass-orchard",
+          "alt": "Glass cliffs, crates and falling blossom in the third chapter"
+        },
+        {
+          "file": "05-walkers",
+          "alt": "Choosing one of five walkers"
+        },
+        {
+          "file": "06-den",
+          "alt": "The den: a jar of fireflies and a cabinet of keepsakes"
+        }
+      ],
+      "appStore": null,
+      "website": null,
+      "legal": true,
+      "architecture": [
+        {
+          "label": "App (SpriteKit + SwiftUI)",
+          "nodes": [
+            {
+              "name": "Room scene",
+              "detail": "Draws the world, feeds it the controls"
+            },
+            {
+              "name": "Map, den and menus",
+              "detail": "Progress stored on device"
+            }
+          ],
+          "flow": "controls in, events out"
+        },
+        {
+          "label": "FenCore (Swift package, no UI)",
+          "nodes": [
+            {
+              "name": "World",
+              "detail": "One attempt, 120 steps a second"
+            },
+            {
+              "name": "Rooms",
+              "detail": "Built left to right in code"
+            },
+            {
+              "name": "Solver",
+              "detail": "Finds a way through every stretch"
+            }
+          ],
+          "flow": "checked by"
+        },
+        {
+          "label": "Tests and fensolve",
+          "nodes": [
+            {
+              "name": "Rule tests",
+              "detail": "One for every rule"
+            },
+            {
+              "name": "Room proofs",
+              "detail": "Beatable, and not without the light"
             }
           ]
         }
