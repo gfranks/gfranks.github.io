@@ -152,6 +152,131 @@
       ]
     },
     {
+      "id": "tyde",
+      "name": "Tydé",
+      "kind": "Cleaning planner",
+      "platforms": "iPhone & iPad",
+      "status": "On the App Store",
+      "tagline": "A calm cleaning planner built for ADHD brains: one room a day, and no guilt.",
+      "about": "Every task is sorted Easy, Medium or Deep, so a low-energy day still has a real session in it. Pick up to three must-dos, and spin the wheel when you can't decide where to start.",
+      "highlights": [
+        "SwiftData with CloudKit sync for rooms, tasks, plans and history, with no account and no server.",
+        "A Home Screen widget that shows today's room and can spin for a task without opening the app, plus a Live Activity for the focus timer, sharing data through an App Group.",
+        "Siri and Shortcuts through App Intents: spin for a task or hear today's room hands-free.",
+        "Lottie animations for the moments that matter, and copy written to avoid streak-shaming or guilt."
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "SwiftData",
+        "CloudKit",
+        "WidgetKit",
+        "ActivityKit",
+        "App Intents",
+        "Lottie"
+      ],
+      "shots": 6,
+      "screens": [
+        {
+          "file": "01-today",
+          "alt": "Today's room and plan"
+        },
+        {
+          "file": "02-spin-wheel",
+          "alt": "The wheel landing on a task"
+        },
+        {
+          "file": "03-rooms-grid",
+          "alt": "Every room and its tasks"
+        },
+        {
+          "file": "04-room-detail",
+          "alt": "A room's tasks sorted Easy and Medium"
+        },
+        {
+          "file": "05-weekly-plan",
+          "alt": "One room for each day of the week"
+        },
+        {
+          "file": "06-progress",
+          "alt": "A month of progress and a seven-day streak"
+        }
+      ],
+      "appStore": "https://apps.apple.com/app/id6792855453",
+      "website": null,
+      "legal": true,
+      "shotShape": "portrait",
+      "architecture": [
+        {
+          "label": "Interface",
+          "nodes": [
+            {
+              "name": "Today, wheel & focus timer",
+              "detail": "SwiftUI, Lottie"
+            },
+            {
+              "name": "Rooms, plan & progress",
+              "detail": "SwiftUI"
+            },
+            {
+              "name": "Siri & Shortcuts",
+              "detail": "App Intents"
+            }
+          ],
+          "flow": "SwiftData queries"
+        },
+        {
+          "label": "Logic",
+          "nodes": [
+            {
+              "name": "TodayZoneResolver",
+              "detail": "Which room is today's"
+            },
+            {
+              "name": "TaskSuggestions",
+              "detail": "What the wheel can land on"
+            },
+            {
+              "name": "NotificationManager",
+              "detail": "Local reminders only"
+            }
+          ],
+          "flow": "one model container"
+        },
+        {
+          "label": "Storage",
+          "nodes": [
+            {
+              "name": "SwiftData models",
+              "detail": "Home, zones, tasks, completions"
+            },
+            {
+              "name": "App Group snapshot",
+              "detail": "Today's room for the widget"
+            }
+          ],
+          "flow": "sync and share"
+        },
+        {
+          "label": "System",
+          "nodes": [
+            {
+              "name": "iCloud",
+              "detail": "Private CloudKit database"
+            },
+            {
+              "name": "Home Screen widget",
+              "detail": "Shows the room, spins for a task"
+            },
+            {
+              "name": "Live Activity",
+              "detail": "Focus timer"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "fieldfrog",
       "name": "FieldFrog",
       "kind": "Field service platform",
@@ -295,131 +420,6 @@
             {
               "name": "QuickBooks",
               "detail": "One-way sync"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tyde",
-      "name": "Tydé",
-      "kind": "Cleaning planner",
-      "platforms": "iPhone & iPad",
-      "status": "On the App Store",
-      "tagline": "A calm cleaning planner built for ADHD brains: one room a day, and no guilt.",
-      "about": "Every task is sorted Easy, Medium or Deep, so a low-energy day still has a real session in it. Pick up to three must-dos, and spin the wheel when you can't decide where to start.",
-      "highlights": [
-        "SwiftData with CloudKit sync for rooms, tasks, plans and history, with no account and no server.",
-        "A Home Screen widget that shows today's room and can spin for a task without opening the app, plus a Live Activity for the focus timer, sharing data through an App Group.",
-        "Siri and Shortcuts through App Intents: spin for a task or hear today's room hands-free.",
-        "Lottie animations for the moments that matter, and copy written to avoid streak-shaming or guilt."
-      ],
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "SwiftData",
-        "CloudKit",
-        "WidgetKit",
-        "ActivityKit",
-        "App Intents",
-        "Lottie"
-      ],
-      "shots": 6,
-      "screens": [
-        {
-          "file": "01-today",
-          "alt": "Today's room and plan"
-        },
-        {
-          "file": "02-spin-wheel",
-          "alt": "The wheel landing on a task"
-        },
-        {
-          "file": "03-rooms-grid",
-          "alt": "Every room and its tasks"
-        },
-        {
-          "file": "04-room-detail",
-          "alt": "A room's tasks sorted Easy and Medium"
-        },
-        {
-          "file": "05-weekly-plan",
-          "alt": "One room for each day of the week"
-        },
-        {
-          "file": "06-progress",
-          "alt": "A month of progress and a seven-day streak"
-        }
-      ],
-      "appStore": "https://apps.apple.com/app/id6792855453",
-      "website": null,
-      "legal": true,
-      "shotShape": "portrait",
-      "architecture": [
-        {
-          "label": "Interface",
-          "nodes": [
-            {
-              "name": "Today, wheel & focus timer",
-              "detail": "SwiftUI, Lottie"
-            },
-            {
-              "name": "Rooms, plan & progress",
-              "detail": "SwiftUI"
-            },
-            {
-              "name": "Siri & Shortcuts",
-              "detail": "App Intents"
-            }
-          ],
-          "flow": "SwiftData queries"
-        },
-        {
-          "label": "Logic",
-          "nodes": [
-            {
-              "name": "TodayZoneResolver",
-              "detail": "Which room is today's"
-            },
-            {
-              "name": "TaskSuggestions",
-              "detail": "What the wheel can land on"
-            },
-            {
-              "name": "NotificationManager",
-              "detail": "Local reminders only"
-            }
-          ],
-          "flow": "one model container"
-        },
-        {
-          "label": "Storage",
-          "nodes": [
-            {
-              "name": "SwiftData models",
-              "detail": "Home, zones, tasks, completions"
-            },
-            {
-              "name": "App Group snapshot",
-              "detail": "Today's room for the widget"
-            }
-          ],
-          "flow": "sync and share"
-        },
-        {
-          "label": "System",
-          "nodes": [
-            {
-              "name": "iCloud",
-              "detail": "Private CloudKit database"
-            },
-            {
-              "name": "Home Screen widget",
-              "detail": "Shows the room, spins for a task"
-            },
-            {
-              "name": "Live Activity",
-              "detail": "Focus timer"
             }
           ]
         }
