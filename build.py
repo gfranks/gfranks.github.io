@@ -34,7 +34,7 @@ INTRO = ("I lead mobile teams and build apps end to end, from the first sketch t
          "Swift and SwiftUI, Kotlin and Compose, and the web and backend behind them.")
 
 NOW = [("Mobile technical lead", "Wahoo Fitness", "https://www.wahoofitness.com"),
-       ("Founder", "C&F Solutions LLC", "/fieldfrog/")]
+       ("Co-Founder", "C&F Solutions LLC", "/fieldfrog/")]
 
 ROTATING = ["iPhone", "iPad", "Android", "the web"]
 
