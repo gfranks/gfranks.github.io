@@ -597,6 +597,7 @@ OG_CARDS = {
     "tyde": ("linear-gradient(135deg, #FF6B7A 0%, #8E2F52 48%, #14121F 100%)", "#FBEEF0"),
     "whispercourt": ("linear-gradient(135deg, #5A4129 0%, #2C2017 50%, #120E0B 100%)", "#EFE3C8"),
     "glimmerfen": ("linear-gradient(135deg, #7B4FD0 0%, #2B1B5E 48%, #0D0A1C 100%)", "#FFE7B0"),
+    "doorpost": ("linear-gradient(135deg, #4F7DEB 0%, #2457D6 45%, #16233F 100%)", "#F4F7FF"),
     "candidly": ("linear-gradient(135deg, #22C3FF 0%, #3348F5 48%, #1A1050 100%)", "#EEF2FF"),
     "thump": ("linear-gradient(135deg, #FF9A3A 0%, #C4244F 48%, #2A1033 100%)", "#FFF1EC"),
     "windowhop": ("linear-gradient(135deg, #22C7E8 0%, #5A33D6 48%, #160D4A 100%)", "#F1EEFF"),

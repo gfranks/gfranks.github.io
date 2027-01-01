@@ -26,6 +26,11 @@
   --accent: #6B3FD4; --accent-ink: #ffffff; --hero-top: #4A2FA0; --hero-bottom: #0D0A1C; --hero-ink: #FFE7B0;
   --card-border: rgba(27, 21, 53, 0.10); --rule: rgba(27, 21, 53, 0.12); --glow: #FFB45A;
 }
+[data-app="doorpost"] {
+  --bg: #FFFFFF; --bg-app: #F5F5F4; --text: #1C1C1E; --text-secondary: #62615D;
+  --accent: #2457D6; --accent-ink: #ffffff; --hero-top: #2457D6; --hero-bottom: #16233F; --hero-ink: #F4F7FF;
+  --card-border: rgba(28, 28, 30, 0.10); --rule: rgba(28, 28, 30, 0.12); --glow: #7FA2F5;
+}
 [data-app="candidly"] {
   --bg: #F5F7FF; --bg-app: #EDF1FD; --text: #111633; --text-secondary: #59618A;
   --accent: #3348F5; --accent-ink: #ffffff; --hero-top: #22A8F0; --hero-bottom: #1A1050; --hero-ink: #EEF2FF;
@@ -72,6 +77,11 @@
     --bg: #1A1433; --bg-app: #0D0A1C; --text: #F3ECFF; --text-secondary: #A99CCB;
     --accent: #FFC46B; --accent-ink: #0D0A1C; --hero-top: #3A2580; --hero-bottom: #0D0A1C;
     --card-border: rgba(243, 236, 255, 0.10); --rule: rgba(243, 236, 255, 0.12);
+  }
+  :root:not([data-theme="light"])[data-app="doorpost"] {
+    --bg: #1A1C22; --bg-app: #111318; --text: #F2F3F6; --text-secondary: #A3A7B3;
+    --accent: #8FB0FF; --accent-ink: #111318; --hero-top: #1F47B0; --hero-bottom: #111318;
+    --card-border: rgba(242, 243, 246, 0.10); --rule: rgba(242, 243, 246, 0.12);
   }
   :root:not([data-theme="light"])[data-app="candidly"] {
     --bg: #12142A; --bg-app: #0B0D1C; --text: #EEF1FF; --text-secondary: #9AA2C8;

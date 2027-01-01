@@ -29,6 +29,7 @@ SOURCES = {
     "whispercourt": PERSONAL / "WhisperCourt/store-screenshots/input/iphone",
     "candidly": PERSONAL / "Candidly/store-screenshots/output/iphone",
     "glimmerfen": PERSONAL / "Glimmerfen/store-screenshots/input/iphone",
+    "doorpost": PERSONAL / "Doorpost/store-screenshots/input/iphone",
 }
 
 

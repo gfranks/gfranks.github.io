@@ -11,6 +11,7 @@ Garrett Franks's site: the home page, and each app's page, privacy policy, terms
 | FieldFrog | `/fieldfrog/` | (its own site) | | |
 | Whisper Court | `/whispercourt/` | `/whispercourt/privacy/` | `/whispercourt/terms/` | `/whispercourt/support/` |
 | Glimmerfen | `/glimmerfen/` | `/glimmerfen/privacy/` | `/glimmerfen/terms/` | `/glimmerfen/support/` |
+| Doorpost | `/doorpost/` | `/doorpost/privacy/` | `/doorpost/terms/` | `/doorpost/support/` |
 | Candidly | `/candidly/` | `/candidly/privacy/` | `/candidly/terms/` | `/candidly/support/` |
 | Thump (Mac) | `/thump/` | | | |
 | WindowHop (Mac) | `/windowhop/` | | | |

@@ -1,777 +1,823 @@
 {
-  "contact": "lgfz71@gmail.com",
-  "github": "https://github.com/gfranks",
-  "linkedin": "https://www.linkedin.com/in/garrett-franks-96528837/",
-  "apps": [
+ "contact": "lgfz71@gmail.com",
+ "github": "https://github.com/gfranks",
+ "linkedin": "https://www.linkedin.com/in/garrett-franks-96528837/",
+ "apps": [
+  {
+   "id": "arkive",
+   "name": "Arkive",
+   "kind": "Bible study",
+   "platforms": "iPhone & iPad",
+   "status": "On the App Store",
+   "tagline": "Scripture one verse at a time, with the Hebrew and Greek, history and maps beside it.",
+   "about": "Read a verse per page or by chapter, tap any word for the original language, and follow it through the whole Bible. Commentaries, dictionaries, a timeline and journey maps sit behind the text, and your notes and study threads sync through your own iCloud. For families, 47 illustrated Bible stories read aloud, and historical photographs from the Library of Congress open the chapters and places the engravings don't cover.",
+   "highlights": [
+    "Three SwiftData stores in one container: bundled Bible text, a purgeable cache for online text, and CloudKit-synced user data with merge rules for records two devices create at once.",
+    "Full-text and grammar search over a prebuilt SQLite FTS5 index, including 440,000 original-language words searchable by Strong's number, tense and voice.",
+    "A licensed translation fetched live from the YouVersion API and transcoded from HTML into the app's own text format, so every reader feature works on it unchanged.",
+    "Read to Me: on-device speech with an IPA pronunciation lexicon for biblical names, a Live Activity, a sleep timer and Personal Voice support.",
+    "MapKit timelines and animated journey routes, plus a deep-zoom 1878 history chart drawn with CATiledLayer and tappable scenes.",
+    "Apple-hosted Background Assets with an ExtensionKit downloader, so 60 MB of story art and photographs download on demand or in the background instead of shipping in the app.",
+    "Python data pipelines that turn public-domain lexicons, dictionaries, commentaries, stories and photo archives into validated bundles, with license and rights checks built in.",
+    "Siri and Shortcuts, Spotlight, Handoff, hardware keyboard shortcuts and the iPad menu bar."
+   ],
+   "stack": [
+    "Swift",
+    "SwiftUI",
+    "SwiftData",
+    "CloudKit",
+    "SQLite FTS5",
+    "MapKit",
+    "ActivityKit",
+    "Background Assets",
+    "App Intents",
+    "Swift Charts",
+    "PencilKit"
+   ],
+   "shots": 6,
+   "screens": [
     {
-      "id": "arkive",
-      "name": "Arkive",
-      "kind": "Bible study",
-      "platforms": "iPhone & iPad",
-      "status": "On the App Store",
-      "tagline": "Scripture one verse at a time, with the Hebrew and Greek, history and maps beside it.",
-      "about": "Read a verse per page or by chapter, tap any word for the original language, and follow it through the whole Bible. Commentaries, dictionaries, a timeline and journey maps sit behind the text, and your notes and study threads sync through your own iCloud. For families, 47 illustrated Bible stories read aloud, and historical photographs from the Library of Congress open the chapters and places the engravings don't cover.",
-      "highlights": [
-        "Three SwiftData stores in one container: bundled Bible text, a purgeable cache for online text, and CloudKit-synced user data with merge rules for records two devices create at once.",
-        "Full-text and grammar search over a prebuilt SQLite FTS5 index, including 440,000 original-language words searchable by Strong's number, tense and voice.",
-        "A licensed translation fetched live from the YouVersion API and transcoded from HTML into the app's own text format, so every reader feature works on it unchanged.",
-        "Read to Me: on-device speech with an IPA pronunciation lexicon for biblical names, a Live Activity, a sleep timer and Personal Voice support.",
-        "MapKit timelines and animated journey routes, plus a deep-zoom 1878 history chart drawn with CATiledLayer and tappable scenes.",
-        "Apple-hosted Background Assets with an ExtensionKit downloader, so 60 MB of story art and photographs download on demand or in the background instead of shipping in the app.",
-        "Python data pipelines that turn public-domain lexicons, dictionaries, commentaries, stories and photo archives into validated bundles, with license and rights checks built in.",
-        "Siri and Shortcuts, Spotlight, Handoff, hardware keyboard shortcuts and the iPad menu bar."
-      ],
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "SwiftData",
-        "CloudKit",
-        "SQLite FTS5",
-        "MapKit",
-        "ActivityKit",
-        "Background Assets",
-        "App Intents",
-        "Swift Charts",
-        "PencilKit"
-      ],
-      "shots": 6,
-      "screens": [
-        {
-          "file": "01-feed",
-          "alt": "The verse feed, one verse to a page"
-        },
-        {
-          "file": "03-reader",
-          "alt": "The chapter reader with an engraving above John 3"
-        },
-        {
-          "file": "08-journeys",
-          "alt": "Paul's second journey on a map"
-        },
-        {
-          "file": "04-original",
-          "alt": "John 3:16 word by word in the Greek"
-        },
-        {
-          "file": "05-threads",
-          "alt": "A study thread tracing the names of God"
-        },
-        {
-          "file": "02-opener",
-          "alt": "A chapter opener with a Doré engraving"
-        }
-      ],
-      "appStore": "https://apps.apple.com/app/id6762307221",
-      "website": null,
-      "legal": true,
-      "shotShape": "portrait",
-      "architecture": [
-        {
-          "label": "Interface",
-          "nodes": [
-            {
-              "name": "Scroll feed & Chapters reader",
-              "detail": "SwiftUI"
-            },
-            {
-              "name": "Word study & search",
-              "detail": "Interlinear, Strong's, grammar"
-            },
-            {
-              "name": "Chronicle & maps",
-              "detail": "MapKit, CATiledLayer chart"
-            },
-            {
-              "name": "System features",
-              "detail": "Siri, Spotlight, Handoff, Live Activity"
-            }
-          ],
-          "flow": "async loads and SwiftData queries"
-        },
-        {
-          "label": "Services",
-          "nodes": [
-            {
-              "name": "BibleService & BibleCatalog",
-              "detail": "Bundled or online, per version"
-            },
-            {
-              "name": "InterlinearService",
-              "detail": "In-memory, loaded per version"
-            },
-            {
-              "name": "BibleSearchIndex",
-              "detail": "SQLite FTS5, read-only"
-            },
-            {
-              "name": "ReadingTracker & SpeechService",
-              "detail": "Reading credit, Read to Me"
-            }
-          ],
-          "flow": "one ModelContainer, bundle files"
-        },
-        {
-          "label": "Storage",
-          "nodes": [
-            {
-              "name": "Bible text",
-              "detail": "SwiftData, bundled, never syncs"
-            },
-            {
-              "name": "Online cache",
-              "detail": "SwiftData, 30-day expiry"
-            },
-            {
-              "name": "User data",
-              "detail": "SwiftData + CloudKit"
-            },
-            {
-              "name": "Reference bundles",
-              "detail": "Commentaries, lexicons, maps"
-            }
-          ],
-          "flow": "fetch, sync and build"
-        },
-        {
-          "label": "Outside the app",
-          "nodes": [
-            {
-              "name": "YouVersion API",
-              "detail": "Live NASB text, per chapter"
-            },
-            {
-              "name": "iCloud",
-              "detail": "Private CloudKit database"
-            },
-            {
-              "name": "Python pipelines",
-              "detail": "Public-domain sources to validated bundles"
-            }
-          ]
-        }
-      ]
+     "file": "01-feed",
+     "alt": "The verse feed, one verse to a page"
     },
     {
-      "id": "tyde",
-      "name": "Tydé",
-      "kind": "Cleaning planner",
-      "platforms": "iPhone & iPad",
-      "status": "On the App Store",
-      "tagline": "A calm cleaning planner built for ADHD brains: one room a day, and no guilt.",
-      "about": "Every task is sorted Easy, Medium or Deep, so a low-energy day still has a real session in it. Pick up to three must-dos, and spin the wheel when you can't decide where to start.",
-      "highlights": [
-        "SwiftData with CloudKit sync for rooms, tasks, plans and history, with no account and no server.",
-        "A Home Screen widget that shows today's room and can spin for a task without opening the app, plus a Live Activity for the focus timer, sharing data through an App Group.",
-        "Siri and Shortcuts through App Intents: spin for a task or hear today's room hands-free.",
-        "Lottie animations for the moments that matter, and copy written to avoid streak-shaming or guilt."
-      ],
-      "stack": [
-        "Swift",
-        "SwiftUI",
-        "SwiftData",
-        "CloudKit",
-        "WidgetKit",
-        "ActivityKit",
-        "App Intents",
-        "Lottie"
-      ],
-      "shots": 6,
-      "screens": [
-        {
-          "file": "01-today",
-          "alt": "Today's room and plan"
-        },
-        {
-          "file": "02-spin-wheel",
-          "alt": "The wheel landing on a task"
-        },
-        {
-          "file": "03-rooms-grid",
-          "alt": "Every room and its tasks"
-        },
-        {
-          "file": "04-room-detail",
-          "alt": "A room's tasks sorted Easy and Medium"
-        },
-        {
-          "file": "05-weekly-plan",
-          "alt": "One room for each day of the week"
-        },
-        {
-          "file": "06-progress",
-          "alt": "A month of progress and a seven-day streak"
-        }
-      ],
-      "appStore": "https://apps.apple.com/app/id6792855453",
-      "website": null,
-      "legal": true,
-      "shotShape": "portrait",
-      "architecture": [
-        {
-          "label": "Interface",
-          "nodes": [
-            {
-              "name": "Today, wheel & focus timer",
-              "detail": "SwiftUI, Lottie"
-            },
-            {
-              "name": "Rooms, plan & progress",
-              "detail": "SwiftUI"
-            },
-            {
-              "name": "Siri & Shortcuts",
-              "detail": "App Intents"
-            }
-          ],
-          "flow": "SwiftData queries"
-        },
-        {
-          "label": "Logic",
-          "nodes": [
-            {
-              "name": "TodayZoneResolver",
-              "detail": "Which room is today's"
-            },
-            {
-              "name": "TaskSuggestions",
-              "detail": "What the wheel can land on"
-            },
-            {
-              "name": "NotificationManager",
-              "detail": "Local reminders only"
-            }
-          ],
-          "flow": "one model container"
-        },
-        {
-          "label": "Storage",
-          "nodes": [
-            {
-              "name": "SwiftData models",
-              "detail": "Home, zones, tasks, completions"
-            },
-            {
-              "name": "App Group snapshot",
-              "detail": "Today's room for the widget"
-            }
-          ],
-          "flow": "sync and share"
-        },
-        {
-          "label": "System",
-          "nodes": [
-            {
-              "name": "iCloud",
-              "detail": "Private CloudKit database"
-            },
-            {
-              "name": "Home Screen widget",
-              "detail": "Shows the room, spins for a task"
-            },
-            {
-              "name": "Live Activity",
-              "detail": "Focus timer"
-            }
-          ]
-        }
-      ]
+     "file": "03-reader",
+     "alt": "The chapter reader with an engraving above John 3"
     },
     {
-      "id": "fieldfrog",
-      "name": "FieldFrog",
-      "kind": "Field service platform",
-      "platforms": "iPhone, iPad, Android & web",
-      "status": "Launching soon",
-      "tagline": "Scheduling, dispatch, service plans, invoicing and payments for lawn care and pest control companies, in English and Spanish.",
-      "about": "A multi-tenant SaaS for lawn care and pest control companies, built by my company, C&F Solutions LLC. Owners and the office run the business from the web app, techs work their day from one app on iPhone, iPad and Android, and customers pay and request service through their own portal. Everything is in English and Spanish, including what customers receive.",
-      "highlights": [
-        "One Flutter app for iPhone, iPad and Android (Riverpod, go_router) with the web app's side navigation and tablet layouts, MapLibre maps, location sharing only while clocked in, and a Lock Screen Live Activity for the clock-in on iPhone.",
-        "A Next.js company web app, customer portal, staff portal and marketing site on a TypeScript Fastify API, with PostgreSQL row-level security on every tenant table and Drizzle.",
-        "Each feature is a module with a manifest. Every write is a tracked command that checks a permission, writes the audit trail and emits an event in one transaction, and other modules react to the events.",
-        "API clients for Dart, TypeScript, Swift and Kotlin, design tokens and strings are generated from one source, and a missing Spanish string fails the check.",
-        "Seven rule-based bots, not AI: Remi, Skip, Penny, Stella, Boomer, Tally and Scout handle reminders, rescheduling, billing follow-ups, reviews, win-backs, a weekly report and quality spot checks, each off until the owner previews what it sends.",
-        "Stripe Connect for card and bank payments, saved cards and autopay, with every charge keyed to an intent committed before the call so a retry can't charge twice.",
-        "Automated checks on every change: a browser walk from sign-up to payment in both trades and both languages, with screenshots at 390 and 1440 px, accessibility checks, module boundary and consistency rules, and a secret scan."
-      ],
-      "stack": [
-        "Flutter",
-        "Dart",
-        "Riverpod",
-        "MapLibre",
-        "ActivityKit",
-        "TypeScript",
-        "Next.js",
-        "Fastify",
-        "PostgreSQL",
-        "Drizzle",
-        "Stripe"
-      ],
-      "screens": [
-        {
-          "file": "01-home",
-          "alt": "The owner's Home: money collected this month, today's progress and what needs them"
-        },
-        {
-          "file": "02-today",
-          "alt": "A tech's day, stop by stop with drive times, a late warning and the week's weather"
-        },
-        {
-          "file": "03-visit",
-          "alt": "A visit on site, with directions, a call button, payment and the gate code"
-        },
-        {
-          "file": "04-payment",
-          "alt": "Recording a cash payment at the door"
-        },
-        {
-          "file": "05-menu",
-          "alt": "The side menu: Home, Schedule, Customers, Quality, Plans, Sales, Money, Reports, Messages and Bots"
-        },
-        {
-          "file": "06-clock-in",
-          "alt": "The clock-in sheet with the first stop and the time"
-        }
-      ],
-      "appStore": null,
-      "website": "https://usefieldfrog.com",
-      "legal": false,
-      "architecture": [
-        {
-          "label": "Clients",
-          "nodes": [
-            {
-              "name": "Phone app",
-              "detail": "Flutter, iPhone, iPad and Android"
-            },
-            {
-              "name": "Web app",
-              "detail": "Next.js, for owners and the office"
-            },
-            {
-              "name": "Customer portal",
-              "detail": "Next.js, pay and request service"
-            },
-            {
-              "name": "Staff portal",
-              "detail": "Next.js, MFA and audit log"
-            },
-            {
-              "name": "Marketing site",
-              "detail": "Next.js, English and Spanish"
-            }
-          ],
-          "flow": "generated API clients, HTTPS and WebSocket"
-        },
-        {
-          "label": "API (TypeScript, Fastify)",
-          "nodes": [
-            {
-              "name": "Modules",
-              "detail": "One per feature, tracked commands"
-            },
-            {
-              "name": "Worker",
-              "detail": "Delivers events, runs jobs"
-            },
-            {
-              "name": "Bots",
-              "detail": "Seven rule-based modules"
-            },
-            {
-              "name": "Live updates",
-              "detail": "WebSocket from Postgres notifications"
-            }
-          ],
-          "flow": "events written in the same transaction"
-        },
-        {
-          "label": "Data & jobs",
-          "nodes": [
-            {
-              "name": "PostgreSQL",
-              "detail": "Row-level security, Drizzle"
-            },
-            {
-              "name": "Queue",
-              "detail": "Events and jobs on Postgres"
-            },
-            {
-              "name": "Cloudflare R2",
-              "detail": "Photos and files"
-            }
-          ],
-          "flow": "provider adapters, never inside a transaction"
-        },
-        {
-          "label": "Outside",
-          "nodes": [
-            {
-              "name": "Stripe",
-              "detail": "Payments and subscriptions"
-            },
-            {
-              "name": "Resend",
-              "detail": "Email"
-            },
-            {
-              "name": "APNs & FCM",
-              "detail": "Push"
-            },
-            {
-              "name": "QuickBooks",
-              "detail": "One-way sync"
-            }
-          ]
-        }
-      ]
+     "file": "08-journeys",
+     "alt": "Paul's second journey on a map"
     },
     {
-      "id": "whispercourt",
-      "name": "Whisper Court",
-      "kind": "Strategy game",
-      "platforms": "iPhone",
-      "status": "On the App Store",
-      "tagline": "You are a Renaissance spymaster. Spread one rumor through the court.",
-      "about": "Gossips spread it, skeptics need two sources, and the loyal will expose you. Each turn you whisper, silence, forge or bribe before the rumor travels one more step, and every court can be won in a set number of turns.",
-      "highlights": [
-        "A deterministic rules engine in its own Swift package, with no UI code, so every rule is unit-tested.",
-        "A solver that proves each level's best score; tests fail if a level's par isn't the true optimum or if its new mechanic isn't actually needed.",
-        "Swift 6 and SwiftUI, with Swift Testing and an XcodeGen project."
-      ],
-      "stack": [
-        "Swift 6",
-        "SwiftUI",
-        "Swift Testing",
-        "Swift Package Manager",
-        "XcodeGen"
-      ],
-      "shots": 4,
-      "screens": [
-        {
-          "file": "01-spread",
-          "alt": "A court of characters linked by who talks to whom"
-        },
-        {
-          "file": "05-court",
-          "alt": "The court: the daily intrigue and seasons"
-        },
-        {
-          "file": "03-letter",
-          "alt": "A sealed letter between levels"
-        },
-        {
-          "file": "04-seasons",
-          "alt": "Choosing a favor after surviving a night"
-        },
-        {
-          "file": "07-win",
-          "alt": "The court believes: a level won"
-        },
-        {
-          "file": "06-forge",
-          "alt": "Forging a link between two courtiers"
-        }
-      ],
-      "appStore": "https://apps.apple.com/app/id6826357250",
-      "website": null,
-      "legal": true,
-      "shotShape": "portrait",
-      "architecture": [
-        {
-          "label": "App (SwiftUI)",
-          "nodes": [
-            {
-              "name": "Court board",
-              "detail": "Characters, links, rumor animation"
-            },
-            {
-              "name": "Levels & progress",
-              "detail": "Stored on device"
-            }
-          ],
-          "flow": "actions in, new state out"
-        },
-        {
-          "label": "WhisperCore (Swift package, no UI)",
-          "nodes": [
-            {
-              "name": "Engine",
-              "detail": "Deterministic rules"
-            },
-            {
-              "name": "Solver",
-              "detail": "Finds each level's best solution"
-            },
-            {
-              "name": "LevelLibrary",
-              "detail": "levelNN.json"
-            }
-          ],
-          "flow": "checked by"
-        },
-        {
-          "label": "Tests (Swift Testing)",
-          "nodes": [
-            {
-              "name": "Rule tests",
-              "detail": "Required with every engine change"
-            },
-            {
-              "name": "Level tests",
-              "detail": "Par equals the solver's optimum; each new mechanic is required"
-            }
-          ]
-        }
-      ],
-      "group": "games"
+     "file": "04-original",
+     "alt": "John 3:16 word by word in the Greek"
     },
     {
-      "id": "candidly",
-      "name": "Candidly",
-      "kind": "Remote desktop",
-      "platforms": "iPhone & iPad",
-      "status": "On the App Store",
-      "featured": true,
-      "tagline": "Control your Mac from your iPhone or iPad, and keep an eye on it from any app.",
-      "about": "Candidly connects to the Screen Sharing that's already built into macOS, so there's nothing to install on the Mac. Use your phone as the trackpad and keyboard, float your Mac in Picture in Picture while you use other apps, get a notification when a build or export finishes, copy text straight off the screen, keep up to four Macs open, and wake a sleeping one with a tap. Your computers and their passwords follow you through iCloud. One price, no subscription.",
-      "highlights": [
-        "The VNC (RFB) protocol written from scratch in Swift, including Apple's Screen Sharing extensions: Mac account sign-in over Diffie-Hellman and RSA, display selection, the shared-or-private session choice, the Mac clipboard and curtain mode. No third-party code.",
-        "Whole-session encryption with Apple's own Screen Sharing scheme (AES-128 records, on by default after Mac account sign-in), a lock in the viewer, and a per-computer setting that refuses unencrypted sessions.",
-        "A Metal renderer that uploads only the parts of the screen that changed, so a 5K Mac stays smooth on an iPhone, plus ZRLE, Zlib, Hextile and CopyRect decoders hardened against a misbehaving server.",
-        "Picture in Picture for a remote screen: frames scaled with vImage into an AVSampleBufferDisplayLayer, a session that stays live in the background while PiP is open, and a handover when you switch Macs or windows.",
-        "Watch Area: draw a box over the Mac's screen and get a notification when it changes or stops changing, using a luminance grid that ignores a blinking cursor but catches a slow progress bar.",
-        "Up to four Macs open at once with a switcher, and multiple windows on iPad, built on an app-wide session manager that pauses whatever isn't on screen.",
-        "Select Text with Live Text (VisionKit) on a full-resolution crop of what you're looking at, Wake-on-LAN with an on-demand check for Macs that aren't responding, Trackpad Only mode, and custom shortcut buttons on the key strip.",
-        "Touch and Trackpad modes with the full gesture set (multi-finger clicks and drags, two-finger scroll, pinch zoom at your fingers, edge and corner swipes, three-finger swipes for Mission Control and Spaces) and the Mac's real pointer drawn on the device.",
-        "Saved computers sync through iCloud with merge rules and deletion tombstones, passwords live in iCloud Keychain, and Macs on the network are found with Bonjour."
-      ],
-      "stack": [
-        "Swift 6",
-        "SwiftUI",
-        "UIKit",
-        "Metal",
-        "AVKit & Accelerate",
-        "VisionKit",
-        "Network framework",
-        "CryptoKit & Security",
-        "iCloud Keychain",
-        "Swift Testing",
-        "XcodeGen"
-      ],
-      "shots": 9,
-      "screenStyle": "store",
-      "screens": [
-        {
-          "file": "01-control",
-          "alt": "Your Mac, wherever you are. Full control from your iPhone. Nothing to install on the Mac."
-        },
-        {
-          "file": "02-picture-in-picture",
-          "alt": "Keep an eye on it from any app. Picture in Picture keeps your Mac live while you do something else."
-        },
-        {
-          "file": "03-watch-area",
-          "alt": "Get a ping when it's done. Draw a box around any part of the screen. Candidly tells you when it changes or stops."
-        },
-        {
-          "file": "04-multiple-macs",
-          "alt": "Every Mac you own, one tap apart. Keep up to four Macs open and switch in a tap."
-        },
-        {
-          "file": "05-select-text",
-          "alt": "Copy text right off the screen. Error messages, logs, links: select them and paste anywhere."
-        },
-        {
-          "file": "06-wake",
-          "alt": "Wake a sleeping Mac with a tap. See which Macs are asleep, wake one, then connect."
-        },
-        {
-          "file": "07-keys",
-          "alt": "Every key, plus your own shortcuts. ⌘, Esc, arrows, F-keys, and buttons for the combos you use most."
-        },
-        {
-          "file": "08-trackpad-only",
-          "alt": "Just a trackpad, when you can see the Mac. Hide the picture and drive a Mac on your TV from the couch."
-        },
-        {
-          "file": "09-private",
-          "alt": "Pay once. No subscription. Encrypted sessions, Face ID, curtain mode, and Tailscale or your own VPN. No account."
-        }
-      ],
-      "appStore": "https://apps.apple.com/app/id6827271660",
-      "website": null,
-      "legal": true,
-      "shotShape": "portrait",
-      "architecture": [
-        {
-          "label": "Apps",
-          "nodes": [
-            {
-              "name": "iPhone & iPad viewer",
-              "detail": "Gestures, key strip, Metal, PiP"
-            },
-            {
-              "name": "Session manager",
-              "detail": "Up to 4 Macs, one per window"
-            },
-            {
-              "name": "Computer list",
-              "detail": "SwiftUI, wake and status"
-            }
-          ],
-          "flow": "the Mac on screen streams; the rest pause"
-        },
-        {
-          "label": "CandidlyKit",
-          "nodes": [
-            {
-              "name": "ComputerStore",
-              "detail": "iCloud key-value store + local file"
-            },
-            {
-              "name": "CredentialStore",
-              "detail": "iCloud Keychain"
-            },
-            {
-              "name": "BonjourBrowser",
-              "detail": "Finds Macs with Screen Sharing on"
-            }
-          ],
-          "flow": "connect, sign in, stream"
-        },
-        {
-          "label": "RFBKit (Swift package, no UI)",
-          "nodes": [
-            {
-              "name": "Transport",
-              "detail": "Network framework, keepalive"
-            },
-            {
-              "name": "Sign-in",
-              "detail": "VNC, Apple DH, RSA tunnel"
-            },
-            {
-              "name": "Decoders",
-              "detail": "ZRLE, Zlib, Hextile, CopyRect"
-            },
-            {
-              "name": "Apple extensions",
-              "detail": "Displays, sessions, clipboard"
-            }
-          ],
-          "flow": "RFB over TCP, on the LAN or Tailscale"
-        },
-        {
-          "label": "Your Mac",
-          "nodes": [
-            {
-              "name": "macOS Screen Sharing",
-              "detail": "Built in, nothing to install"
-            }
-          ]
-        }
-      ]
+     "file": "05-threads",
+     "alt": "A study thread tracing the names of God"
     },
     {
-      "id": "glimmerfen",
-      "name": "Glimmerfen",
-      "group": "games",
-      "kind": "Puzzle platformer",
-      "platforms": "iPhone",
-      "status": "Coming soon",
-      "tagline": "Carry a lantern through a dark fen. Its color changes what's real.",
-      "about": "Amber light makes ghost ledges solid, blue freezes water, violet wakes old machines and rose makes crates lighter than air. Forty-five rooms across three chapters, five walkers who each reach places the others can't, a firefly hidden in every room, and no ads or in-app purchases.",
-      "highlights": [
-        "Every rule lives in a deterministic 120 Hz simulation in its own Swift package, with no UI code, so a recorded run replays exactly and each rule has a test.",
-        "A solver proves every room can be beaten, that its light puzzle can't be skipped, and that each walker's keepsake can only be reached by that walker.",
-        "All art is drawn in code and all sound and music is synthesized, so apart from its icon the app ships no image or audio files.",
-        "SpriteKit scenes with SwiftUI menus, a multiply light map for the lantern, and touch, controller and keyboard input."
-      ],
-      "stack": [
-        "Swift 6",
-        "SpriteKit",
-        "SwiftUI",
-        "AVAudioEngine",
-        "Swift Testing",
-        "Swift Package Manager"
-      ],
-      "screenStyle": "wide",
-      "screens": [
-        {
-          "file": "02-drowned-mill",
-          "alt": "A newt with a lantern riding a platform on a mill wheel"
-        },
-        {
-          "file": "04-map",
-          "alt": "The map: a hill of lit lamps under the moon"
-        },
-        {
-          "file": "01-low-reeds",
-          "alt": "A giant heron watching a walker cross frozen water"
-        },
-        {
-          "file": "03-glass-orchard",
-          "alt": "Glass cliffs, crates and falling blossom in the third chapter"
-        },
-        {
-          "file": "05-walkers",
-          "alt": "Choosing one of five walkers"
-        },
-        {
-          "file": "06-den",
-          "alt": "The den: a jar of fireflies and a cabinet of keepsakes"
-        }
-      ],
-      "appStore": null,
-      "website": null,
-      "legal": true,
-      "architecture": [
-        {
-          "label": "App (SpriteKit + SwiftUI)",
-          "nodes": [
-            {
-              "name": "Room scene",
-              "detail": "Draws the world, feeds it the controls"
-            },
-            {
-              "name": "Map, den and menus",
-              "detail": "Progress stored on device"
-            }
-          ],
-          "flow": "controls in, events out"
-        },
-        {
-          "label": "FenCore (Swift package, no UI)",
-          "nodes": [
-            {
-              "name": "World",
-              "detail": "One attempt, 120 steps a second"
-            },
-            {
-              "name": "Rooms",
-              "detail": "Built left to right in code"
-            },
-            {
-              "name": "Solver",
-              "detail": "Finds a way through every stretch"
-            }
-          ],
-          "flow": "checked by"
-        },
-        {
-          "label": "Tests and fensolve",
-          "nodes": [
-            {
-              "name": "Rule tests",
-              "detail": "One for every rule"
-            },
-            {
-              "name": "Room proofs",
-              "detail": "Beatable, and not without the light"
-            }
-          ]
-        }
-      ]
+     "file": "02-opener",
+     "alt": "A chapter opener with a Doré engraving"
     }
-  ]
+   ],
+   "appStore": "https://apps.apple.com/app/id6762307221",
+   "website": null,
+   "legal": true,
+   "shotShape": "portrait",
+   "architecture": [
+    {
+     "label": "Interface",
+     "nodes": [
+      {
+       "name": "Scroll feed & Chapters reader",
+       "detail": "SwiftUI"
+      },
+      {
+       "name": "Word study & search",
+       "detail": "Interlinear, Strong's, grammar"
+      },
+      {
+       "name": "Chronicle & maps",
+       "detail": "MapKit, CATiledLayer chart"
+      },
+      {
+       "name": "System features",
+       "detail": "Siri, Spotlight, Handoff, Live Activity"
+      }
+     ],
+     "flow": "async loads and SwiftData queries"
+    },
+    {
+     "label": "Services",
+     "nodes": [
+      {
+       "name": "BibleService & BibleCatalog",
+       "detail": "Bundled or online, per version"
+      },
+      {
+       "name": "InterlinearService",
+       "detail": "In-memory, loaded per version"
+      },
+      {
+       "name": "BibleSearchIndex",
+       "detail": "SQLite FTS5, read-only"
+      },
+      {
+       "name": "ReadingTracker & SpeechService",
+       "detail": "Reading credit, Read to Me"
+      }
+     ],
+     "flow": "one ModelContainer, bundle files"
+    },
+    {
+     "label": "Storage",
+     "nodes": [
+      {
+       "name": "Bible text",
+       "detail": "SwiftData, bundled, never syncs"
+      },
+      {
+       "name": "Online cache",
+       "detail": "SwiftData, 30-day expiry"
+      },
+      {
+       "name": "User data",
+       "detail": "SwiftData + CloudKit"
+      },
+      {
+       "name": "Reference bundles",
+       "detail": "Commentaries, lexicons, maps"
+      }
+     ],
+     "flow": "fetch, sync and build"
+    },
+    {
+     "label": "Outside the app",
+     "nodes": [
+      {
+       "name": "YouVersion API",
+       "detail": "Live NASB text, per chapter"
+      },
+      {
+       "name": "iCloud",
+       "detail": "Private CloudKit database"
+      },
+      {
+       "name": "Python pipelines",
+       "detail": "Public-domain sources to validated bundles"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tyde",
+   "name": "Tydé",
+   "kind": "Cleaning planner",
+   "platforms": "iPhone & iPad",
+   "status": "On the App Store",
+   "tagline": "A calm cleaning planner built for ADHD brains: one room a day, and no guilt.",
+   "about": "Every task is sorted Easy, Medium or Deep, so a low-energy day still has a real session in it. Pick up to three must-dos, and spin the wheel when you can't decide where to start.",
+   "highlights": [
+    "SwiftData with CloudKit sync for rooms, tasks, plans and history, with no account and no server.",
+    "A Home Screen widget that shows today's room and can spin for a task without opening the app, plus a Live Activity for the focus timer, sharing data through an App Group.",
+    "Siri and Shortcuts through App Intents: spin for a task or hear today's room hands-free.",
+    "Lottie animations for the moments that matter, and copy written to avoid streak-shaming or guilt."
+   ],
+   "stack": [
+    "Swift",
+    "SwiftUI",
+    "SwiftData",
+    "CloudKit",
+    "WidgetKit",
+    "ActivityKit",
+    "App Intents",
+    "Lottie"
+   ],
+   "shots": 6,
+   "screens": [
+    {
+     "file": "01-today",
+     "alt": "Today's room and plan"
+    },
+    {
+     "file": "02-spin-wheel",
+     "alt": "The wheel landing on a task"
+    },
+    {
+     "file": "03-rooms-grid",
+     "alt": "Every room and its tasks"
+    },
+    {
+     "file": "04-room-detail",
+     "alt": "A room's tasks sorted Easy and Medium"
+    },
+    {
+     "file": "05-weekly-plan",
+     "alt": "One room for each day of the week"
+    },
+    {
+     "file": "06-progress",
+     "alt": "A month of progress and a seven-day streak"
+    }
+   ],
+   "appStore": "https://apps.apple.com/app/id6792855453",
+   "website": null,
+   "legal": true,
+   "shotShape": "portrait",
+   "architecture": [
+    {
+     "label": "Interface",
+     "nodes": [
+      {
+       "name": "Today, wheel & focus timer",
+       "detail": "SwiftUI, Lottie"
+      },
+      {
+       "name": "Rooms, plan & progress",
+       "detail": "SwiftUI"
+      },
+      {
+       "name": "Siri & Shortcuts",
+       "detail": "App Intents"
+      }
+     ],
+     "flow": "SwiftData queries"
+    },
+    {
+     "label": "Logic",
+     "nodes": [
+      {
+       "name": "TodayZoneResolver",
+       "detail": "Which room is today's"
+      },
+      {
+       "name": "TaskSuggestions",
+       "detail": "What the wheel can land on"
+      },
+      {
+       "name": "NotificationManager",
+       "detail": "Local reminders only"
+      }
+     ],
+     "flow": "one model container"
+    },
+    {
+     "label": "Storage",
+     "nodes": [
+      {
+       "name": "SwiftData models",
+       "detail": "Home, zones, tasks, completions"
+      },
+      {
+       "name": "App Group snapshot",
+       "detail": "Today's room for the widget"
+      }
+     ],
+     "flow": "sync and share"
+    },
+    {
+     "label": "System",
+     "nodes": [
+      {
+       "name": "iCloud",
+       "detail": "Private CloudKit database"
+      },
+      {
+       "name": "Home Screen widget",
+       "detail": "Shows the room, spins for a task"
+      },
+      {
+       "name": "Live Activity",
+       "detail": "Focus timer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fieldfrog",
+   "name": "FieldFrog",
+   "kind": "Field service platform",
+   "platforms": "iPhone, iPad, Android & web",
+   "status": "Launching soon",
+   "tagline": "Scheduling, dispatch, service plans, invoicing and payments for lawn care and pest control companies, in English and Spanish.",
+   "about": "A multi-tenant SaaS for lawn care and pest control companies, built by my company, C&F Solutions LLC. Owners and the office run the business from the web app, techs work their day from one app on iPhone, iPad and Android, and customers pay and request service through their own portal. Everything is in English and Spanish, including what customers receive.",
+   "highlights": [
+    "One Flutter app for iPhone, iPad and Android (Riverpod, go_router) with the web app's side navigation and tablet layouts, MapLibre maps, location sharing only while clocked in, and a Lock Screen Live Activity for the clock-in on iPhone.",
+    "A Next.js company web app, customer portal, staff portal and marketing site on a TypeScript Fastify API, with PostgreSQL row-level security on every tenant table and Drizzle.",
+    "Each feature is a module with a manifest. Every write is a tracked command that checks a permission, writes the audit trail and emits an event in one transaction, and other modules react to the events.",
+    "API clients for Dart, TypeScript, Swift and Kotlin, design tokens and strings are generated from one source, and a missing Spanish string fails the check.",
+    "Seven rule-based bots, not AI: Remi, Skip, Penny, Stella, Boomer, Tally and Scout handle reminders, rescheduling, billing follow-ups, reviews, win-backs, a weekly report and quality spot checks, each off until the owner previews what it sends.",
+    "Stripe Connect for card and bank payments, saved cards and autopay, with every charge keyed to an intent committed before the call so a retry can't charge twice.",
+    "Automated checks on every change: a browser walk from sign-up to payment in both trades and both languages, with screenshots at 390 and 1440 px, accessibility checks, module boundary and consistency rules, and a secret scan."
+   ],
+   "stack": [
+    "Flutter",
+    "Dart",
+    "Riverpod",
+    "MapLibre",
+    "ActivityKit",
+    "TypeScript",
+    "Next.js",
+    "Fastify",
+    "PostgreSQL",
+    "Drizzle",
+    "Stripe"
+   ],
+   "screens": [
+    {
+     "file": "01-home",
+     "alt": "The owner's Home: money collected this month, today's progress and what needs them"
+    },
+    {
+     "file": "02-today",
+     "alt": "A tech's day, stop by stop with drive times, a late warning and the week's weather"
+    },
+    {
+     "file": "03-visit",
+     "alt": "A visit on site, with directions, a call button, payment and the gate code"
+    },
+    {
+     "file": "04-payment",
+     "alt": "Recording a cash payment at the door"
+    },
+    {
+     "file": "05-menu",
+     "alt": "The side menu: Home, Schedule, Customers, Quality, Plans, Sales, Money, Reports, Messages and Bots"
+    },
+    {
+     "file": "06-clock-in",
+     "alt": "The clock-in sheet with the first stop and the time"
+    }
+   ],
+   "appStore": null,
+   "website": "https://usefieldfrog.com",
+   "legal": false,
+   "architecture": [
+    {
+     "label": "Clients",
+     "nodes": [
+      {
+       "name": "Phone app",
+       "detail": "Flutter, iPhone, iPad and Android"
+      },
+      {
+       "name": "Web app",
+       "detail": "Next.js, for owners and the office"
+      },
+      {
+       "name": "Customer portal",
+       "detail": "Next.js, pay and request service"
+      },
+      {
+       "name": "Staff portal",
+       "detail": "Next.js, MFA and audit log"
+      },
+      {
+       "name": "Marketing site",
+       "detail": "Next.js, English and Spanish"
+      }
+     ],
+     "flow": "generated API clients, HTTPS and WebSocket"
+    },
+    {
+     "label": "API (TypeScript, Fastify)",
+     "nodes": [
+      {
+       "name": "Modules",
+       "detail": "One per feature, tracked commands"
+      },
+      {
+       "name": "Worker",
+       "detail": "Delivers events, runs jobs"
+      },
+      {
+       "name": "Bots",
+       "detail": "Seven rule-based modules"
+      },
+      {
+       "name": "Live updates",
+       "detail": "WebSocket from Postgres notifications"
+      }
+     ],
+     "flow": "events written in the same transaction"
+    },
+    {
+     "label": "Data & jobs",
+     "nodes": [
+      {
+       "name": "PostgreSQL",
+       "detail": "Row-level security, Drizzle"
+      },
+      {
+       "name": "Queue",
+       "detail": "Events and jobs on Postgres"
+      },
+      {
+       "name": "Cloudflare R2",
+       "detail": "Photos and files"
+      }
+     ],
+     "flow": "provider adapters, never inside a transaction"
+    },
+    {
+     "label": "Outside",
+     "nodes": [
+      {
+       "name": "Stripe",
+       "detail": "Payments and subscriptions"
+      },
+      {
+       "name": "Resend",
+       "detail": "Email"
+      },
+      {
+       "name": "APNs & FCM",
+       "detail": "Push"
+      },
+      {
+       "name": "QuickBooks",
+       "detail": "One-way sync"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispercourt",
+   "name": "Whisper Court",
+   "kind": "Strategy game",
+   "platforms": "iPhone",
+   "status": "On the App Store",
+   "tagline": "You are a Renaissance spymaster. Spread one rumor through the court.",
+   "about": "Gossips spread it, skeptics need two sources, and the loyal will expose you. Each turn you whisper, silence, forge or bribe before the rumor travels one more step, and every court can be won in a set number of turns.",
+   "highlights": [
+    "A deterministic rules engine in its own Swift package, with no UI code, so every rule is unit-tested.",
+    "A solver that proves each level's best score; tests fail if a level's par isn't the true optimum or if its new mechanic isn't actually needed.",
+    "Swift 6 and SwiftUI, with Swift Testing and an XcodeGen project."
+   ],
+   "stack": [
+    "Swift 6",
+    "SwiftUI",
+    "Swift Testing",
+    "Swift Package Manager",
+    "XcodeGen"
+   ],
+   "shots": 4,
+   "screens": [
+    {
+     "file": "01-spread",
+     "alt": "A court of characters linked by who talks to whom"
+    },
+    {
+     "file": "05-court",
+     "alt": "The court: the daily intrigue and seasons"
+    },
+    {
+     "file": "03-letter",
+     "alt": "A sealed letter between levels"
+    },
+    {
+     "file": "04-seasons",
+     "alt": "Choosing a favor after surviving a night"
+    },
+    {
+     "file": "07-win",
+     "alt": "The court believes: a level won"
+    },
+    {
+     "file": "06-forge",
+     "alt": "Forging a link between two courtiers"
+    }
+   ],
+   "appStore": "https://apps.apple.com/app/id6826357250",
+   "website": null,
+   "legal": true,
+   "shotShape": "portrait",
+   "architecture": [
+    {
+     "label": "App (SwiftUI)",
+     "nodes": [
+      {
+       "name": "Court board",
+       "detail": "Characters, links, rumor animation"
+      },
+      {
+       "name": "Levels & progress",
+       "detail": "Stored on device"
+      }
+     ],
+     "flow": "actions in, new state out"
+    },
+    {
+     "label": "WhisperCore (Swift package, no UI)",
+     "nodes": [
+      {
+       "name": "Engine",
+       "detail": "Deterministic rules"
+      },
+      {
+       "name": "Solver",
+       "detail": "Finds each level's best solution"
+      },
+      {
+       "name": "LevelLibrary",
+       "detail": "levelNN.json"
+      }
+     ],
+     "flow": "checked by"
+    },
+    {
+     "label": "Tests (Swift Testing)",
+     "nodes": [
+      {
+       "name": "Rule tests",
+       "detail": "Required with every engine change"
+      },
+      {
+       "name": "Level tests",
+       "detail": "Par equals the solver's optimum; each new mechanic is required"
+      }
+     ]
+    }
+   ],
+   "group": "games"
+  },
+  {
+   "id": "candidly",
+   "name": "Candidly",
+   "kind": "Remote desktop",
+   "platforms": "iPhone & iPad",
+   "status": "On the App Store",
+   "featured": true,
+   "tagline": "Control your Mac from your iPhone or iPad, and keep an eye on it from any app.",
+   "about": "Candidly connects to the Screen Sharing that's already built into macOS, so there's nothing to install on the Mac. Use your phone as the trackpad and keyboard, float your Mac in Picture in Picture while you use other apps, get a notification when a build or export finishes, copy text straight off the screen, keep up to four Macs open, and wake a sleeping one with a tap. Your computers and their passwords follow you through iCloud. One price, no subscription.",
+   "highlights": [
+    "The VNC (RFB) protocol written from scratch in Swift, including Apple's Screen Sharing extensions: Mac account sign-in over Diffie-Hellman and RSA, display selection, the shared-or-private session choice, the Mac clipboard and curtain mode. No third-party code.",
+    "Whole-session encryption with Apple's own Screen Sharing scheme (AES-128 records, on by default after Mac account sign-in), a lock in the viewer, and a per-computer setting that refuses unencrypted sessions.",
+    "A Metal renderer that uploads only the parts of the screen that changed, so a 5K Mac stays smooth on an iPhone, plus ZRLE, Zlib, Hextile and CopyRect decoders hardened against a misbehaving server.",
+    "Picture in Picture for a remote screen: frames scaled with vImage into an AVSampleBufferDisplayLayer, a session that stays live in the background while PiP is open, and a handover when you switch Macs or windows.",
+    "Watch Area: draw a box over the Mac's screen and get a notification when it changes or stops changing, using a luminance grid that ignores a blinking cursor but catches a slow progress bar.",
+    "Up to four Macs open at once with a switcher, and multiple windows on iPad, built on an app-wide session manager that pauses whatever isn't on screen.",
+    "Select Text with Live Text (VisionKit) on a full-resolution crop of what you're looking at, Wake-on-LAN with an on-demand check for Macs that aren't responding, Trackpad Only mode, and custom shortcut buttons on the key strip.",
+    "Touch and Trackpad modes with the full gesture set (multi-finger clicks and drags, two-finger scroll, pinch zoom at your fingers, edge and corner swipes, three-finger swipes for Mission Control and Spaces) and the Mac's real pointer drawn on the device.",
+    "Saved computers sync through iCloud with merge rules and deletion tombstones, passwords live in iCloud Keychain, and Macs on the network are found with Bonjour."
+   ],
+   "stack": [
+    "Swift 6",
+    "SwiftUI",
+    "UIKit",
+    "Metal",
+    "AVKit & Accelerate",
+    "VisionKit",
+    "Network framework",
+    "CryptoKit & Security",
+    "iCloud Keychain",
+    "Swift Testing",
+    "XcodeGen"
+   ],
+   "shots": 9,
+   "screenStyle": "store",
+   "screens": [
+    {
+     "file": "01-control",
+     "alt": "Your Mac, wherever you are. Full control from your iPhone. Nothing to install on the Mac."
+    },
+    {
+     "file": "02-picture-in-picture",
+     "alt": "Keep an eye on it from any app. Picture in Picture keeps your Mac live while you do something else."
+    },
+    {
+     "file": "03-watch-area",
+     "alt": "Get a ping when it's done. Draw a box around any part of the screen. Candidly tells you when it changes or stops."
+    },
+    {
+     "file": "04-multiple-macs",
+     "alt": "Every Mac you own, one tap apart. Keep up to four Macs open and switch in a tap."
+    },
+    {
+     "file": "05-select-text",
+     "alt": "Copy text right off the screen. Error messages, logs, links: select them and paste anywhere."
+    },
+    {
+     "file": "06-wake",
+     "alt": "Wake a sleeping Mac with a tap. See which Macs are asleep, wake one, then connect."
+    },
+    {
+     "file": "07-keys",
+     "alt": "Every key, plus your own shortcuts. ⌘, Esc, arrows, F-keys, and buttons for the combos you use most."
+    },
+    {
+     "file": "08-trackpad-only",
+     "alt": "Just a trackpad, when you can see the Mac. Hide the picture and drive a Mac on your TV from the couch."
+    },
+    {
+     "file": "09-private",
+     "alt": "Pay once. No subscription. Encrypted sessions, Face ID, curtain mode, and Tailscale or your own VPN. No account."
+    }
+   ],
+   "appStore": "https://apps.apple.com/app/id6827271660",
+   "website": null,
+   "legal": true,
+   "shotShape": "portrait",
+   "architecture": [
+    {
+     "label": "Apps",
+     "nodes": [
+      {
+       "name": "iPhone & iPad viewer",
+       "detail": "Gestures, key strip, Metal, PiP"
+      },
+      {
+       "name": "Session manager",
+       "detail": "Up to 4 Macs, one per window"
+      },
+      {
+       "name": "Computer list",
+       "detail": "SwiftUI, wake and status"
+      }
+     ],
+     "flow": "the Mac on screen streams; the rest pause"
+    },
+    {
+     "label": "CandidlyKit",
+     "nodes": [
+      {
+       "name": "ComputerStore",
+       "detail": "iCloud key-value store + local file"
+      },
+      {
+       "name": "CredentialStore",
+       "detail": "iCloud Keychain"
+      },
+      {
+       "name": "BonjourBrowser",
+       "detail": "Finds Macs with Screen Sharing on"
+      }
+     ],
+     "flow": "connect, sign in, stream"
+    },
+    {
+     "label": "RFBKit (Swift package, no UI)",
+     "nodes": [
+      {
+       "name": "Transport",
+       "detail": "Network framework, keepalive"
+      },
+      {
+       "name": "Sign-in",
+       "detail": "VNC, Apple DH, RSA tunnel"
+      },
+      {
+       "name": "Decoders",
+       "detail": "ZRLE, Zlib, Hextile, CopyRect"
+      },
+      {
+       "name": "Apple extensions",
+       "detail": "Displays, sessions, clipboard"
+      }
+     ],
+     "flow": "RFB over TCP, on the LAN or Tailscale"
+    },
+    {
+     "label": "Your Mac",
+     "nodes": [
+      {
+       "name": "macOS Screen Sharing",
+       "detail": "Built in, nothing to install"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glimmerfen",
+   "name": "Glimmerfen",
+   "group": "games",
+   "kind": "Puzzle platformer",
+   "platforms": "iPhone",
+   "status": "Coming soon",
+   "tagline": "Carry a lantern through a dark fen. Its color changes what's real.",
+   "about": "Amber light makes ghost ledges solid, blue freezes water, violet wakes old machines and rose makes crates lighter than air. Forty-five rooms across three chapters, five walkers who each reach places the others can't, a firefly hidden in every room, and no ads or in-app purchases.",
+   "highlights": [
+    "Every rule lives in a deterministic 120 Hz simulation in its own Swift package, with no UI code, so a recorded run replays exactly and each rule has a test.",
+    "A solver proves every room can be beaten, that its light puzzle can't be skipped, and that each walker's keepsake can only be reached by that walker.",
+    "All art is drawn in code and all sound and music is synthesized, so apart from its icon the app ships no image or audio files.",
+    "SpriteKit scenes with SwiftUI menus, a multiply light map for the lantern, and touch, controller and keyboard input."
+   ],
+   "stack": [
+    "Swift 6",
+    "SpriteKit",
+    "SwiftUI",
+    "AVAudioEngine",
+    "Swift Testing",
+    "Swift Package Manager"
+   ],
+   "screenStyle": "wide",
+   "screens": [
+    {
+     "file": "02-drowned-mill",
+     "alt": "A newt with a lantern riding a platform on a mill wheel"
+    },
+    {
+     "file": "04-map",
+     "alt": "The map: a hill of lit lamps under the moon"
+    },
+    {
+     "file": "01-low-reeds",
+     "alt": "A giant heron watching a walker cross frozen water"
+    },
+    {
+     "file": "03-glass-orchard",
+     "alt": "Glass cliffs, crates and falling blossom in the third chapter"
+    },
+    {
+     "file": "05-walkers",
+     "alt": "Choosing one of five walkers"
+    },
+    {
+     "file": "06-den",
+     "alt": "The den: a jar of fireflies and a cabinet of keepsakes"
+    }
+   ],
+   "appStore": null,
+   "website": null,
+   "legal": true,
+   "architecture": [
+    {
+     "label": "App (SpriteKit + SwiftUI)",
+     "nodes": [
+      {
+       "name": "Room scene",
+       "detail": "Draws the world, feeds it the controls"
+      },
+      {
+       "name": "Map, den and menus",
+       "detail": "Progress stored on device"
+      }
+     ],
+     "flow": "controls in, events out"
+    },
+    {
+     "label": "FenCore (Swift package, no UI)",
+     "nodes": [
+      {
+       "name": "World",
+       "detail": "One attempt, 120 steps a second"
+      },
+      {
+       "name": "Rooms",
+       "detail": "Built left to right in code"
+      },
+      {
+       "name": "Solver",
+       "detail": "Finds a way through every stretch"
+      }
+     ],
+     "flow": "checked by"
+    },
+    {
+     "label": "Tests and fensolve",
+     "nodes": [
+      {
+       "name": "Rule tests",
+       "detail": "One for every rule"
+      },
+      {
+       "name": "Room proofs",
+       "detail": "Beatable, and not without the light"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doorpost",
+   "name": "Doorpost",
+   "kind": "Family hub",
+   "platforms": "iPhone & iPad",
+   "status": "In development",
+   "tagline": "One calm screen for the family: the day, the calendar, chores and notes.",
+   "about": "A big clock and the day at a glance for the kitchen iPad, a shared calendar with month, week and day views, chore lists for the kids, family notes, reminders and a shopping list. Each person has a color, and each has a role that decides what they may change. A Bible verse or quote greets the house every day.",
+   "highlights": [
+    "Home shows today as one row per person with a line at the current time, so a glance across the kitchen answers who is where.",
+    "Four roles, from organizer to view only, are checked by one small table of abilities, so every screen asks the same question before it lets a change through.",
+    "Repeating events are stored once and expanded on demand for whichever day, week or month is on screen.",
+    "The Core Data model is built in code with every field optional and every relationship two-way, ready to mirror to iCloud and share with the family."
+   ],
+   "stack": [
+    "SwiftUI",
+    "Core Data",
+    "CloudKit",
+    "UserNotifications"
+   ],
+   "screens": [
+    {
+     "file": "01-home",
+     "alt": "Home: a large clock, the day's verse and today's events"
+    },
+    {
+     "file": "04-chores",
+     "alt": "Chore lists for each child, in their colors"
+    },
+    {
+     "file": "03-month",
+     "alt": "The month view of the family calendar"
+    },
+    {
+     "file": "05-notes",
+     "alt": "Family notes, with reminders and a shopping list"
+    },
+    {
+     "file": "06-family",
+     "alt": "Family members and their roles"
+    }
+   ],
+   "appStore": null,
+   "website": null,
+   "legal": true
+  }
+ ]
 }
