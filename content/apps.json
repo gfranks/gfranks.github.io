@@ -780,9 +780,9 @@
    "platforms": "iPhone & iPad",
    "status": "In development",
    "tagline": "One calm screen for the family: the day, the calendar, chores and notes.",
-   "about": "A big clock and the day at a glance for the kitchen iPad, a shared calendar with month, week and day views, chore lists for the kids, family notes, reminders and a shopping list. Each person has a color, and each has a role that decides what they may change. A Bible verse or quote greets the house every day.",
+   "about": "A big clock and the day at a glance for the kitchen iPad, a shared calendar with week and month views, chore lists for the kids, family notes, reminders and a shopping list. Each person has a color, and each has a role that decides what they may change. A Bible verse or quote greets the house every day.",
    "highlights": [
-    "Home shows today as one row per person with a line at the current time, so a glance across the kitchen answers who is where.",
+    "Home shows today as a river: one lane per person flowing down the screen, with a line at the current time, so a glance across the kitchen answers who is where.",
     "Four roles, from organizer to view only, are checked by one small table of abilities, so every screen asks the same question before it lets a change through.",
     "Repeating events are stored once and expanded on demand for whichever day, week or month is on screen.",
     "The Core Data model is built in code with every field optional and every relationship two-way, ready to mirror to iCloud and share with the family."
@@ -796,15 +796,19 @@
    "screens": [
     {
      "file": "01-home",
-     "alt": "Home: a large clock, the day's verse and today's events"
+     "alt": "Home: a large clock, what's next, and today as one lane per person"
     },
     {
-     "file": "04-chores",
-     "alt": "Chore lists for each child, in their colors"
+     "file": "02-week",
+     "alt": "The week: each day as a row of colored bars, with the chosen day's list"
     },
     {
      "file": "03-month",
-     "alt": "The month view of the family calendar"
+     "alt": "The month view of the family calendar with the chosen day's events"
+    },
+    {
+     "file": "04-chores",
+     "alt": "Chore lists for each child"
     },
     {
      "file": "05-notes",
@@ -813,6 +817,32 @@
     {
      "file": "06-family",
      "alt": "Family members and their roles"
+    }
+   ],
+   "tabletScreens": [
+    {
+     "file": "01-home",
+     "alt": "Home on iPad: the clock, chores and notes beside the day's lanes"
+    },
+    {
+     "file": "02-week",
+     "alt": "The week on iPad: seven days of colored streams beside the day's list"
+    },
+    {
+     "file": "03-month",
+     "alt": "The month on iPad, with event names in each day"
+    },
+    {
+     "file": "04-chores",
+     "alt": "Chore lists side by side on iPad"
+    },
+    {
+     "file": "05-notes",
+     "alt": "Family notes on iPad"
+    },
+    {
+     "file": "06-family",
+     "alt": "Family members and what each role may do, on iPad"
     }
    ],
    "appStore": null,

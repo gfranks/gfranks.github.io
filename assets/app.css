@@ -250,6 +250,7 @@ a.tile-link:hover { text-decoration: underline; }
   color: transparent;
 }
 .gallery .shot.device-wide { height: clamp(190px, 34vh, 300px); }
+.gallery .shot.device-tablet { height: clamp(230px, 50vh, 460px); max-width: 88vw; object-fit: contain; }
 
 .arch { display: grid; }
 .tier {

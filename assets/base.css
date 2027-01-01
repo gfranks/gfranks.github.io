@@ -60,6 +60,7 @@ a { color: inherit; }
 .device-store { border-radius: 9% / 4.15%; }
 /* A landscape game: the capture itself, wider than it is tall. */
 .device-wide { border-radius: 3.6% / 7.8%; }
+.device-tablet { border-radius: 2.2% / 2.9%; }
 
 /* Reveals move things only; content is readable at rest and before any script runs. */
 .rise { --rise: translate 0.8s var(--ease) calc(var(--i, 0) * 70ms), scale 0.8s var(--ease) calc(var(--i, 0) * 70ms); transition: var(--rise); }

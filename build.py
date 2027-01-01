@@ -312,6 +312,20 @@ def app_page(app):
         <div class="tile rise tilt" style="--i:{i};--span:{span}"><span class="num" aria-hidden="true">{i + 1:02d}</span><p>{e(text)}</p></div>"""
                     for i, (text, span) in enumerate(zip(app["highlights"], built_spans(app["highlights"]))))
     shots = "".join(f"\n        {device(app, s, 'shot')}" for s in screens)
+    tablet = ""
+    if app.get("tabletScreens"):
+        def pad(s):
+            path = f'devices/{a}/ipad-{s["file"]}.webp'
+            return (f'<img class="shot device-tablet" src="/assets/{path}?v={asset_version(path)}" alt="{e(s["alt"])}" '
+                    f'width="1400" height="1050" decoding="async" loading="lazy">')
+        pads = "".join(f"\n        {pad(s)}" for s in app["tabletScreens"])
+        tablet = f"""
+    <section class="block screens" aria-labelledby="ipad-title">
+      <h2 class="block-title" id="ipad-title">On iPad</h2>
+      <div class="gallery" tabindex="0" role="region" aria-label="{e(app["name"])} on iPad, scrolls sideways">{pads}
+      </div>
+    </section>
+"""
     legal = ""
     if app["legal"]:
         links = "".join(f'\n      <a href="/{a}/{slug}/"><span>{title}</span>{ARROW}</a>' for slug, title in PAGES)
@@ -354,7 +368,7 @@ def app_page(app):
       <div class="gallery" tabindex="0" role="region" aria-label="{e(app["name"])} screens, scrolls sideways">{shots}
       </div>
     </section>
-{architecture(app)}{legal}
+{tablet}{architecture(app)}{legal}
   </main>
 """ + footer()
 
